@@ -1,0 +1,10 @@
+# Zepto AI-Powered Discovery Engine Requirements
+# This backend operates using Python 3 built-in libraries only to guarantee 100% compatibility:
+# - urllib (HTTP requests for live scraping)
+# - json (JSON serialization/deserialization)
+# - re (Regular Expression text tokenization & cleaning)
+# - os & sys (File operations and system path configuration)
+#
+# No external pip dependencies are required. Just run:
+#   python engine/scraper.py
+#   python engine/analyzer.py

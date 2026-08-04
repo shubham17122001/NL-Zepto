@@ -1,0 +1,86 @@
+[
+    {
+        "source": "Reddit",
+        "user": "quick_shopper_99",
+        "rating": null,
+        "text": "I open Zepto, tap cart, order milk, eggs and bread. Done in 30 seconds. I don't look at anything else because I use it as a utility. Why would I buy cosmetics here?",
+        "subreddit": "india"
+    },
+    {
+        "source": "App Store",
+        "user": "Rahul S.",
+        "rating": 4,
+        "text": "Good for vegetables and snacks. But the layout makes it hard to see other things. I always order the exact same 5 items every week.",
+        "subreddit": null
+    },
+    {
+        "source": "App Store",
+        "user": "Riya Garg",
+        "rating": 5,
+        "text": "Zepto is super fast! I use it for daily groceries. But I've never explored their electronics or beauty section, I feel like quick commerce is only for urgent groceries.",
+        "subreddit": null
+    },
+    {
+        "source": "Reddit",
+        "user": "techie_delhi",
+        "rating": null,
+        "text": "Zepto homepage is too cluttered with orange banners. It gives me choice paralysis. I just search for maggi and close the app. They should make category navigation simpler.",
+        "subreddit": "bangalore"
+    },
+    {
+        "source": "Reddit",
+        "user": "curious_cat",
+        "rating": null,
+        "text": "Did anyone know Zepto sells pet supplies? I just stumbled upon it by accident. It's hidden behind 3 scroll menus. They need to show cross-category items in search.",
+        "subreddit": "india"
+    },
+    {
+        "source": "App Store",
+        "user": "Ankit K.",
+        "rating": 3,
+        "text": "App is too busy. Banners screaming discounts everywhere. I ignore all of them and use search. Make the catalog cleaner so we can discover other categories.",
+        "subreddit": null
+    },
+    {
+        "source": "Reddit",
+        "user": "frugal_engineer",
+        "rating": null,
+        "text": "Zepto is cheap for vegetables because of discounts, but household cleaners and toiletries are marked up. I prefer Dmart or Amazon for monthly personal care.",
+        "subreddit": "india"
+    },
+    {
+        "source": "App Store",
+        "user": "Preeti M.",
+        "rating": 4,
+        "text": "Love the speed. But electronics and toys seem a bit expensive compared to local store or Amazon. Only buying milk, fruits and chips for now.",
+        "subreddit": null
+    },
+    {
+        "source": "Reddit",
+        "user": "cosmetic_guru",
+        "rating": null,
+        "text": "I see beauty brands on Zepto but I'm hesitant to buy expensive serum. What if it's fake or stored in a hot warehouse? I'll stick to Nykaa for cosmetics.",
+        "subreddit": "IndianBeautyDeals"
+    },
+    {
+        "source": "App Store",
+        "user": "Amit Sharma",
+        "rating": 3,
+        "text": "I ordered an OTG cable from Zepto and it arrived damaged. Returned it, but the experience was stressful. I will not buy electronics on Zepto again. Only groceries.",
+        "subreddit": null
+    },
+    {
+        "source": "Reddit",
+        "user": "single_in_mumbai",
+        "rating": null,
+        "text": "I want to buy a single notebook or battery, but delivery is Rs 35 unless cart is Rs 99. I won't add random snacks just to get free shipping. So I buy from local store instead.",
+        "subreddit": "mumbai"
+    },
+    {
+        "source": "App Store",
+        "user": "Sneha P.",
+        "rating": 4,
+        "text": "Please remove high minimum order limits for small household items. I just need a light bulb, why should I order milk along with it?",
+        "subreddit": null
+    }
+]

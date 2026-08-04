@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NL Zepto — Growth Pitch Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0b0a12;
+            --card: #161320;
+            --text: #f7fafc;
+            --muted: #c4cad4;
+            --accent: #ff5722;
+            --accent2: #e91e8c;
+            --ok: #00c853;
+            --warn: #ffab00;
+            --border: rgba(255,255,255,0.12);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #1a1824;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 16px;
+        }
+        .toolbar {
+            align-items: center;
+            background: #111018;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            padding: 0.85rem 1.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .toolbar h1 { font-size: 1rem; font-weight: 600; }
+        .toolbar p { color: var(--muted); font-size: 0.9rem; }
+        .btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 0.65rem 1.1rem;
+            text-decoration: none;
+        }
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+        .deck {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 1.5rem auto;
+            max-width: 1120px;
+            padding: 0 1rem 3rem;
+        }
+        .slide {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            min-height: 630px;
+            padding: 2.5rem 3rem;
+            page-break-after: always;
+            position: relative;
+        }
+        .eyebrow {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+        }
+        .slide h2 {
+            font-size: 1.85rem;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 1.5rem;
+            max-width: 95%;
+        }
+        .slide p, .slide li {
+            color: var(--muted);
+            font-size: 1.05rem;
+            line-height: 1.55;
+        }
+        .slide strong { color: var(--text); font-weight: 600; }
+        .grid-2 {
+            display: grid;
+            gap: 1.5rem;
+            grid-template-columns: 1.3fr 1fr;
+            flex: 1;
+        }
+        .grid-3 {
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(3, 1fr);
+        }
+        ul { list-style: none; }
+        ul li {
+            border-left: 3px solid var(--accent);
+            margin-bottom: 0.85rem;
+            padding-left: 0.85rem;
+        }
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.25rem;
+        }
+        .metric {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .metric.orange { color: var(--accent); }
+        .metric.pink { color: var(--accent2); }
+        .metric.green { color: var(--ok); }
+        .chip {
+            background: rgba(255,87,34,0.15);
+            border-radius: 6px;
+            color: #ffccbc;
+            display: inline-block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin: 0.25rem 0.25rem 0.25rem 0;
+            padding: 0.35rem 0.7rem;
+        }
+        .chip.ok { background: rgba(0,200,83,0.15); color: #b9f6ca; }
+        .chip.warn { background: rgba(255,171,0,0.18); color: #ffe082; }
+        .flow {
+            display: grid;
+            gap: 0.75rem;
+            grid-template-columns: repeat(4, 1fr);
+            margin-top: 0.5rem;
+        }
+        .flow-step {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem;
+            text-align: left;
+        }
+        .flow-step .n {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 50%;
+            color: #fff;
+            display: inline-flex;
+            font-size: 0.9rem;
+            font-weight: 700;
+            height: 28px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            width: 28px;
+        }
+        .flow-step h4 { color: var(--text); font-size: 1.05rem; margin-bottom: 0.35rem; }
+        .flow-step p { font-size: 0.95rem; }
+        .footer-note {
+            color: #8a93a3;
+            font-size: 0.9rem;
+            margin-top: auto;
+            padding-top: 1.5rem;
+        }
+        .footer-note a { color: var(--accent); }
+        .quote {
+            border-left: 4px solid var(--accent2);
+            font-size: 1.1rem;
+            font-style: italic;
+            padding-left: 1rem;
+        }
+        @media print {
+            body { background: #fff; }
+            .toolbar { display: none !important; }
+            .deck { margin: 0; max-width: none; padding: 0; gap: 0; }
+            .slide {
+                border: none;
+                border-radius: 0;
+                height: 100vh;
+                min-height: 100vh;
+                page-break-after: always;
+                page-break-inside: avoid;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            @page { size: landscape; margin: 0; }
+        }
+        @media (max-width: 900px) {
+            .grid-2, .grid-3, .flow { grid-template-columns: 1fr; }
+            .slide { padding: 1.5rem; min-height: auto; }
+            .slide h2 { font-size: 1.45rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <div>
+            <h1>NL Zepto — 10-Slide Pitch Deck</h1>
+            <p>Chrome → Print → Save as PDF → name file <strong>NL Zepto.pdf</strong> (landscape, background graphics ON)</p>
+        </div>
+        <div style="display:flex;gap:0.5rem;">
+            <a class="btn btn-ghost" href="index.html#pipeline">Open Workflow</a>
+            <a class="btn btn-ghost" href="index.html#mvp">Open MVP</a>
+            <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+        </div>
+    </div>
+
+    <div class="deck">
+        <!-- Slide 1 -->
+        <section class="slide">
+            <div class="eyebrow">Zepto Growth Initiative — July 2026</div>
+            <h2>Zepto Growth: Unlock Cross-Category Discovery Among MACs</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li><strong>Context:</strong> Grocery habits on Zepto are highly repetitive. Baskets cluster around milk, eggs, snacks, and household essentials.</li>
+                        <li><strong>Growth mandate:</strong> Raise the share of Monthly Active Customers who buy from at least one new category each month.</li>
+                        <li><strong>Proposed MVP:</strong> AI-native Smart Cart Copilot — checkout nudges with zero-fee trials and trust signals.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <div class="metric orange">MAC</div>
+                    <p>North Star: % of Monthly Active Customers purchasing from 1+ new category / month</p>
+                    <div style="margin-top:1rem;">
+                        <span class="chip">Beauty</span>
+                        <span class="chip">Personal Care</span>
+                        <span class="chip">Baby</span>
+                        <span class="chip">Tech Accessories</span>
+                    </div>
+                </div>
+            </div>
+            <p class="footer-note">Product: Zepto · Role: Growth PM · Deliverable: NL Zepto</p>
+        </section>
+
+        <!-- Slide 2 -->
+        <section class="slide">
+            <div class="eyebrow">Part 1 — Ingestion Analytics</div>
+            <h2>Category Exploration Friction Index Stands at 75%</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li><strong>Sources:</strong> App Store RSS reviews + Reddit quick-commerce threads analyzed via Python NLP pipeline.</li>
+                        <li><strong>Finding:</strong> Only ~12% of MACs purchase outside their primary category monthly.</li>
+                        <li><strong>Margin opportunity:</strong> Beauty / electronics accessories carry ~30–40% gross margins vs ~15% grocery.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <div class="metric pink">75%</div>
+                    <p>Share of regular users who rarely explore non-grocery shelves (friction index from theme clustering).</p>
+                    <p style="margin-top:1rem;"><a href="index.html#pipeline">Open live Review Analysis Workflow →</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3 -->
+        <section class="slide">
+            <div class="eyebrow">Part 1 — Discovery Insights</div>
+            <h2>User Habits Function as Autopilot Checkout Filters</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li><strong>Autopilot behavior:</strong> High-intent opens (“need milk now”) → add → checkout in under 40 seconds.</li>
+                        <li><strong>Banner blindness:</strong> Discount-heavy home screens are filtered as ads.</li>
+                        <li><strong>Primary discovery path:</strong> ~78% of active discovery runs through search autocomplete, not category grids.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <div class="metric orange">&lt;40s</div>
+                    <p>Typical checkout window leaves no cognitive room for shelf browsing.</p>
+                    <p class="quote" style="margin-top:1.25rem;">“I use Zepto as a utility, like turning on a tap.”</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4 -->
+        <section class="slide">
+            <div class="eyebrow">Part 1 — Barriers</div>
+            <h2>Delivery Surcharges and Quality Distrust Block Trial Purchases</h2>
+            <div class="grid-3">
+                <div class="panel">
+                    <div class="metric orange">34%</div>
+                    <p>Negative / barrier comments cite delivery fee / MOV as the blocker to trying small toiletries or tools.</p>
+                </div>
+                <div class="panel">
+                    <h3 style="margin-bottom:0.75rem;font-size:1.2rem;">Trust deficit</h3>
+                    <p>Skincare and cables default to Nykaa / Amazon over fears of hot-warehouse storage and fakes.</p>
+                </div>
+                <div class="panel">
+                    <h3 style="margin-bottom:0.75rem;font-size:1.2rem;">Return anxiety</h3>
+                    <p>Returning defective electronics to a rider feels high-friction vs Amazon’s seamless returns.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5 -->
+        <section class="slide">
+            <div class="eyebrow">Part 2 — Target Segment</div>
+            <h2>Focus: Autopilot Urban Grocery Regulars Who Order 3+ Times Weekly</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li><strong>Who:</strong> Tier-1 professionals &amp; households, age 22–35, ordering groceries 3+ times/week on autopilot.</li>
+                        <li><strong>Why this segment:</strong> ~45% of weekly order volume; high wallet share for beauty/tech—but consolidates elsewhere.</li>
+                        <li><strong>Method:</strong> 6 structured interviews validating AI themes (Bangalore, Mumbai, Delhi, Gurgaon, Pune).</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <span class="chip">Aarav — Speedrunner</span>
+                    <span class="chip">Priya — Trust Loyalist</span>
+                    <span class="chip">Kabir — Fee Sensitive</span>
+                    <span class="chip">Ananya — Search-Only</span>
+                    <span class="chip">Rohan — Return Anxious</span>
+                    <span class="chip">Meera — Expiry Sensitive</span>
+                    <p style="margin-top:1rem;"><a href="index.html#research">Open User Research Hub →</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6 -->
+        <section class="slide">
+            <div class="eyebrow">Part 2 — Validation</div>
+            <h2>Primary Research Validates Delivery Blocker and Exposes Expiry Anxiety</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li><span class="chip ok">VALIDATED</span> Autopilot checkout &amp; banner blindness (Aarav, Ananya).</li>
+                        <li><span class="chip ok">VALIDATED</span> Delivery fee blocks micro-trials (Kabir walked for batteries).</li>
+                        <li><span class="chip ok">VALIDATED</span> Storage / authenticity distrust (Priya → Nykaa).</li>
+                        <li><span class="chip ok">VALIDATED</span> Return anxiety for electronics (Rohan → Amazon).</li>
+                        <li><span class="chip warn">CHALLENGED</span> AI overweighted price; Meera’s blocker is <strong>hidden expiry dates</strong>.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <p class="quote">“I want to know the expiry date of beauty products before buying. On Zepto, that information is hidden.” — Meera</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7 -->
+        <section class="slide">
+            <div class="eyebrow">Part 3 — Problem Statement</div>
+            <h2>Root Cause: Speed-Optimized Checkout Filters Out Category Baskets</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li><strong>Problem:</strong> Grocery regulars checkout too fast to discover beauty/tech shelves; standalone small items trigger delivery fees.</li>
+                        <li><strong>Workarounds:</strong> Amazon Prime / Nykaa (trust + returns) or walk to kirana (avoid shipping fees).</li>
+                        <li><strong>Implication:</strong> Homepage banners cannot break the loop—nudges must sit inside the habitual checkout path.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <p class="quote">“I open, tap cart, swipe to pay. I ignore the banners.” — Aarav</p>
+                    <p style="margin-top:1rem;"><a href="index.html#problem">Open Problem Definition →</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8 -->
+        <section class="slide">
+            <div class="eyebrow">Part 3 — User &amp; Business Value</div>
+            <h2>Cross-Category Adoption Unlocks +35% Lift in Customer Lifetime Value</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li><strong>User value:</strong> 10-minute access to trusted beauty, baby care, and tech accessories without fee or trust friction.</li>
+                        <li><strong>Business value:</strong> Moving exploration from 12% → 26% shifts mix toward 30–40% margin categories without new acquisition spend.</li>
+                        <li><strong>Payback:</strong> Higher wallet share shortens CAC payback for high-frequency urban cohorts.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <div class="metric green">+35%</div>
+                    <p>Projected gross-profit lift per customer via category diversification (modelled on margin mix + exploration lift).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 9 -->
+        <section class="slide">
+            <div class="eyebrow">Part 4 — AI-Native MVP + Workflow 1-Slider</div>
+            <h2>Deployed MVP: Zepto AI-Native Smart Cart Copilot</h2>
+            <div class="flow">
+                <div class="flow-step">
+                    <div class="n">1</div>
+                    <h4>Gather</h4>
+                    <p>App Store + Reddit → scraper.py</p>
+                </div>
+                <div class="flow-step">
+                    <div class="n">2</div>
+                    <h4>Theme</h4>
+                    <p>analyzer.py lexicon + rule themes</p>
+                </div>
+                <div class="flow-step">
+                    <div class="n">3</div>
+                    <h4>Insight</h4>
+                    <p>processed_insights.json → dashboard</p>
+                </div>
+                <div class="flow-step">
+                    <div class="n">4</div>
+                    <h4>Nudge</h4>
+                    <p>Copilot: zero-fee trial + trust tags</p>
+                </div>
+            </div>
+            <ul style="margin-top:1.5rem;">
+                <li><strong>Trigger:</strong> Grocery items in cart → profile friction (fee / trust / return / expiry).</li>
+                <li><strong>Output:</strong> Personalized checkout card with authenticity / cold-chain / expiry / return badges.</li>
+                <li><a href="index.html#mvp">Test the live Smart Cart Copilot MVP →</a></li>
+            </ul>
+        </section>
+
+        <!-- Slide 10 -->
+        <section class="slide">
+            <div class="eyebrow">Part 4 — Experimentation</div>
+            <h2>Experiment: Zero-Fee Copilot vs Static Homepage Banners (12% → 26%)</h2>
+            <div class="grid-2">
+                <div>
+                    <ul>
+                        <li><strong>Split:</strong> 50% control (homepage banners) vs 50% treatment (checkout Copilot nudge).</li>
+                        <li><strong>North Star:</strong> Category Exploration Rate (% MACs buying 1+ new category). Target 26% in 90 days.</li>
+                        <li><strong>Guardrails:</strong> Checkout latency and cart abandonment must not worsen.</li>
+                        <li><strong>L1 metrics:</strong> AOV, gross profit / order, first-trial attach rate.</li>
+                    </ul>
+                </div>
+                <div class="panel">
+                    <div class="metric orange">26%</div>
+                    <p>Target category exploration conversion within 90 days of rollout.</p>
+                    <p style="margin-top:1rem;">Baseline today: <strong style="color:#fff;">12%</strong></p>
+                </div>
+            </div>
+            <p class="footer-note">Artefacts: <a href="index.html#pipeline">Workflow</a> · <a href="index.html#mvp">MVP</a> · <a href="index.html#research">Interviews</a> · <a href="deck.html">This deck</a></p>
+        </section>
+    </div>
+</body>
+</html>

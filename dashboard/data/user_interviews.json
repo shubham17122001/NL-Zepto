@@ -1,0 +1,92 @@
+[
+    {
+        "id": "aarav",
+        "name": "Aarav Mehta",
+        "age": 27,
+        "location": "Bangalore",
+        "occupation": "Software Engineer",
+        "usage": "Orders 4-5 times a week, average cart Rs. 180-250",
+        "archetype": "Utility Speedrunner",
+        "quote": "I use Zepto as a utility, like turning on a tap. I want my milk in 10 mins. I checkout in 30 seconds and never look at the banners.",
+        "transcript": {
+            "behavior": "I order milk, eggs, bread, and soda. I have a saved list. I open the app, tap cart, click swipe-to-pay. It's an autopilot process.",
+            "barriers": "I don't look around. Banners look like ads, so my eyes ignore them. I didn't know Zepto sells phone chargers or pet shampoo.",
+            "reactions": "If Zepto offered me a phone charger on my checkout screen with zero delivery fee, I would actually buy it because my current charger is loose and I hate waiting for Amazon."
+        }
+    },
+    {
+        "id": "priya",
+        "name": "Priya Sharma",
+        "age": 31,
+        "location": "Mumbai",
+        "occupation": "Marketing Manager",
+        "usage": "Orders 3 times a week, average cart Rs. 400-600",
+        "archetype": "Brand-Quality Loyalist",
+        "quote": "I buy vegetables and snacks from Zepto. But I buy my face serums from Nykaa because I trust their storage conditions and product authenticity.",
+        "transcript": {
+            "behavior": "I use Zepto for immediate kitchen needs. I search for specific items like organic coriander or sourdough bread. I don't browse general categories.",
+            "barriers": "Storage quality concerns. I buy premium cosmetics and I'm scared Zepto stores them in hot dark warehouses. If it's a fake brand, I can't return it easily.",
+            "reactions": "If the cosmetics page had a '100% Brand Certified' tag and detailed their cold-chain storage process, I would try buying my daily moisturizer here."
+        }
+    },
+    {
+        "id": "kabir",
+        "name": "Kabir Sen",
+        "age": 24,
+        "location": "Delhi",
+        "occupation": "Management Consultant",
+        "usage": "Orders 2-3 times a week, average cart Rs. 120",
+        "archetype": "Friction-Sensitive Bachelor",
+        "quote": "I wanted to buy a pack of AAA batteries, but Zepto was charging Rs. 25 delivery fee since my cart was under Rs. 99. I just walked to the local store.",
+        "transcript": {
+            "behavior": "I order single meals, instant noodles, or milk. I live alone, so my cart values are very low.",
+            "barriers": "Delivery fee limits are frustrating. I won't order personal care or home tools on Zepto because my single-item orders don't meet the free delivery limit.",
+            "reactions": "A 'Zero Delivery Fee on your first trial' coupon would completely change this. I'd easily add detergent or batteries if I didn't have to pay for shipping."
+        }
+    },
+    {
+        "id": "ananya",
+        "name": "Ananya Iyer",
+        "age": 34,
+        "location": "Gurgaon",
+        "occupation": "Graphic Designer & Mother",
+        "usage": "Orders 5-6 times a week, average cart Rs. 800",
+        "archetype": "Search-Only Autocomplete Shopper",
+        "quote": "The homepage is like a screaming billboard. It gives me headache. I click the search bar immediately and type what I need.",
+        "transcript": {
+            "behavior": "I manage household stock. I use search autocomplete. When I type 'baby', I see diaper options. I select one and check out.",
+            "barriers": "Homepage UI overload. I develop banner blindness due to too many discount stickers. I ignore all category grids.",
+            "reactions": "If search autocomplete suggested related categories (e.g. typing 'milk' suggests 'baby lotion' with a quick-add button), I would buy it."
+        }
+    },
+    {
+        "id": "rohan",
+        "name": "Rohan Das",
+        "age": 29,
+        "location": "Pune",
+        "occupation": "Product Designer",
+        "usage": "Orders 3 times a week, average cart Rs. 300",
+        "archetype": "Return-Anxious Techie",
+        "quote": "I buy grocery items from Zepto, but electronic accessories go to Amazon. Amazon's return process is seamless. Zepto's return process feels stressful.",
+        "transcript": {
+            "behavior": "I order breakfast ingredients and carbonated drinks. I search for specific brands.",
+            "barriers": "Return anxiety. If I order an HDMI cable and it doesn't work, returning it to a quick commerce driver is a nightmare. I don't trust their exchange policy.",
+            "reactions": "An 'Instant 10-Minute Return Guarantee' badge on electronic items would mitigate my risk. I would pay slightly more for the speed if returns were guaranteed."
+        }
+    },
+    {
+        "id": "meera",
+        "name": "Meera Nair",
+        "age": 22,
+        "location": "Bangalore",
+        "occupation": "Design Student",
+        "usage": "Orders 4 times a week, average cart Rs. 150",
+        "archetype": "Sensory-Seeking Explorer",
+        "quote": "I order ice cream and chips when studying late. But for beauty products, I prefer Sephora or physical stores because I want to feel the product and check expiry dates.",
+        "transcript": {
+            "behavior": "Night-time snacking orders are my main use case. I buy chips, soft drinks, and chocolates.",
+            "barriers": "Expiry date visibility and sensory verification. I want to know the expiry date of beauty products before buying. On Zepto, that information is hidden.",
+            "reactions": "If Zepto displayed the exact expiry date of the batch they are delivering on the product card, I would feel secure buying sunscreens or moisturizers."
+        }
+    }
+]

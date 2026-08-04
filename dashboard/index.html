@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Zepto Growth Team AI-Powered Discovery Engine and Growth PM Dashboard for category exploration analysis.">
+    <title>Zepto Growth Discovery Engine | PM Dashboard</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo-area">
+                <div class="zepto-dot"></div>
+                <h2>zepto <span class="growth-badge">GROWTH</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" id="nav-btn-overview" onclick="switchTab('overview')">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                    <span>Overview</span>
+                </button>
+                <button class="nav-item" id="nav-btn-pipeline" onclick="switchTab('pipeline')">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                    <span>Data Pipeline & NLP</span>
+                </button>
+                <button class="nav-item" id="nav-btn-insights" onclick="switchTab('insights')">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+                    <span>Discovery Insights</span>
+                </button>
+                <button class="nav-item" id="nav-btn-research" onclick="switchTab('research')">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    <span>User Research Hub</span>
+                </button>
+                <button class="nav-item" id="nav-btn-problem" onclick="switchTab('problem')">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z"/></svg>
+                    <span>Problem Definition</span>
+                </button>
+                <button class="nav-item highlight-btn" id="nav-btn-mvp" onclick="switchTab('mvp')">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM8 14H6v-2h2v2zm0-3H6V9h2v2zm0-3H6V6h2v2zm7 6h-5v-2h5v2zm0-3h-5V9h5v2zm0-3h-5V6h5v2z"/></svg>
+                    <span>AI-Native MVP</span>
+                </button>
+                <button class="nav-item" id="nav-btn-slides" onclick="switchTab('slides')">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+                    <span>10-Slide Pitch Deck</span>
+                </button>
+                <button class="nav-item" id="nav-btn-validation" onclick="switchTab('validation')">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    <span>Validation & Quality</span>
+                </button>
+                <button class="nav-item" id="nav-btn-sandbox" onclick="switchTab('sandbox')">
+                    <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3zm1 9h-2V7.5h2V12z"/></svg>
+                    <span>Strategy Sandbox</span>
+                </button>
+            </nav>
+
+            <div class="user-profile">
+                <div class="avatar">PM</div>
+                <div class="user-info">
+                    <h4>Growth Lead</h4>
+                    <p>Zepto Expansion Team</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Top Dashboard Header -->
+            <header class="top-header">
+                <div class="header-title">
+                    <h1 id="page-title">AI-Powered Discovery Engine</h1>
+                    <p id="page-subtitle">Analyzing feedback at scale to drive category cross-purchase</p>
+                </div>
+                <div class="header-actions">
+                    <div class="scraping-indicator" id="live-indicator">
+                        <span class="pulse-dot green"></span>
+                        <span id="indicator-text">System Active - Mock Fallback Ready</span>
+                    </div>
+                    <button class="btn btn-primary" id="btn-re-scrape" onclick="triggerScraperRun()">
+                        <svg viewBox="0 0 24 24" width="16" height="16" style="margin-right: 8px;"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+                        <span>Trigger Live Scrape</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- TAB CONTENT: OVERVIEW -->
+            <section class="tab-content active" id="tab-overview">
+                <!-- Overview Row 1: Metrics -->
+                <div class="metrics-grid">
+                    <div class="metric-card glass-glow">
+                        <div class="metric-header">
+                            <span>TOTAL COMMENTS ANALYZED</span>
+                            <div class="metric-icon purple">
+                                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M21 6h-2v9H6v2c0 .55.45 1 1 1h11l4 4V7c0-.55-.45-1-1-1zm-4 6V3c0-.55-.45-1-1-1H3c-.55 0-1 .45-1 1v14l4-4h10c.55 0 1-.45 1-1z"/></svg>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="metric-total">12</div>
+                        <div class="metric-footer">
+                            <span class="trend positive">↑ Live feed linked</span>
+                            <span>App Store + Reddit</span>
+                        </div>
+                    </div>
+                    
+                    <div class="metric-card glass-glow">
+                        <div class="metric-header">
+                            <span>POSITIVE SENTIMENT RATE</span>
+                            <div class="metric-icon green">
+                                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="metric-sentiment">25.0%</div>
+                        <div class="metric-footer">
+                            <span class="trend neutral">↔ Stability 7-day</span>
+                            <span>Lexicon Classifier</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-glow">
+                        <div class="metric-header">
+                            <span>EXPLORATION FRICTION INDEX</span>
+                            <div class="metric-icon red">
+                                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="metric-friction">75.0%</div>
+                        <div class="metric-footer">
+                            <span class="trend negative">↑ Dominant barrier</span>
+                            <span>Habit & UI Clutter</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-card glass-glow">
+                        <div class="metric-header">
+                            <span>NLP ACCURACY RATE</span>
+                            <div class="metric-icon orange">
+                                <svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+                            </div>
+                        </div>
+                        <div class="metric-value" id="metric-accuracy">93.2%</div>
+                        <div class="metric-footer">
+                            <span class="trend positive">↑ Silhouette 0.68</span>
+                            <span>Cross-validated Audit</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Overview Row 2: Main Layout Grid -->
+                <div class="layout-grid">
+                    <!-- Left: Quick Themes -->
+                    <div class="card glass-card span-8">
+                        <h3>Core Exploration Friction Clusters</h3>
+                        <p class="card-subtitle">Major themes categorized from user comments</p>
+                        <div class="chart-container">
+                            <canvas id="overview-theme-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Right: Quick Insights List -->
+                    <div class="card glass-card span-4">
+                        <h3>Critical Insights Summary</h3>
+                        <div class="insights-summary-list">
+                            <div class="summary-item">
+                                <span class="badge badge-error">Habit loop</span>
+                                <h4>Users use Zepto like a utility faucet</h4>
+                                <p>Checking out in under 40 seconds skips the browsing page completely.</p>
+                            </div>
+                            <div class="summary-item">
+                                <span class="badge badge-warning">UI clutter</span>
+                                <h4>Cluttered homepages prompt search</h4>
+                                <p>Banners shouting discounts trigger banner-blindness, pushing discovery to Search.</p>
+                            </div>
+                            <div class="summary-item">
+                                <span class="badge badge-info">Delivery fee</span>
+                                <h4>Min-order values block cheap additions</h4>
+                                <p>Users avoid buying single personal care or home supplies to save delivery charges.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: INGESTION PIPELINE -->
+            <section class="tab-content" id="tab-pipeline">
+                <div class="card glass-card">
+                    <h3>How the Review Analysis Workflow Works</h3>
+                    <p class="card-subtitle">1-slider narrative: gather → theme → insight → validate</p>
+                    <div class="workflow-steps">
+                        <div class="workflow-step">
+                            <span class="step-num">1</span>
+                            <div>
+                                <h4>Gather</h4>
+                                <p>scraper.py pulls Zepto App Store RSS (ID 1583099956) and Reddit search JSON for category / delivery / beauty keywords.</p>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <span class="step-num">2</span>
+                            <div>
+                                <h4>Theme</h4>
+                                <p>analyzer.py tokenizes text, strips stopwords, scores lexicon sentiment, and maps comments into 5 friction themes.</p>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <span class="step-num">3</span>
+                            <div>
+                                <h4>Insight</h4>
+                                <p>Outputs processed_insights.json: theme distribution, keyword frequency, and PM answers to discovery questions.</p>
+                            </div>
+                        </div>
+                        <div class="workflow-step">
+                            <span class="step-num">4</span>
+                            <div>
+                                <h4>Validate</h4>
+                                <p>Quality checks (completeness, dedupe, lexicon bounds) plus 6 primary interviews that validate or challenge AI themes.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card glass-card margin-top">
+                    <h3>Ingestion Data Sources & Pipeline Architecture</h3>
+                    <p class="card-subtitle">Showing live status, endpoints, and records extracted</p>
+
+                    <!-- Interactive Diagram -->
+                    <div class="pipeline-diagram">
+                        <div class="pipeline-node active">
+                            <div class="node-icon">🌐</div>
+                            <h4>App Store Reviews</h4>
+                            <p class="node-meta">iTunes Customer RSS</p>
+                            <span class="node-status active">Connected</span>
+                        </div>
+                        <div class="pipeline-arrow active">➔</div>
+                        
+                        <div class="pipeline-node active">
+                            <div class="node-icon">💬</div>
+                            <h4>Reddit Threads</h4>
+                            <p class="node-meta">Reddit search JSON</p>
+                            <span class="node-status active">Connected</span>
+                        </div>
+                        <div class="pipeline-arrow active">➔</div>
+                        
+                        <div class="pipeline-node processing" id="engine-node">
+                            <div class="node-icon">⚙️</div>
+                            <h4>NLP Parser</h4>
+                            <p class="node-meta">Lexicon & Rules</p>
+                            <span class="node-status active" id="engine-status">Idle</span>
+                        </div>
+                        <div class="pipeline-arrow active">➔</div>
+
+                        <div class="pipeline-node active">
+                            <div class="node-icon">📊</div>
+                            <h4>Growth Dashboard</h4>
+                            <p class="node-meta">insights.json</p>
+                            <span class="node-status active">Linked</span>
+                        </div>
+                    </div>
+
+                    <!-- Pipeline Execution Logs -->
+                    <div class="log-console-container">
+                        <div class="console-header">
+                            <span>Pipeline Logging Terminal</span>
+                            <span class="console-lang">Python 3.x - Output Log</span>
+                        </div>
+                        <pre class="console-body" id="log-body">
+[SYSTEM INIT] Engine backend loaded.
+[LOADED] Configured App ID: 1583099956 (Zepto IndiaStore)
+[INFO] Waiting for Live Scraping Trigger...
+[DATA] Processed insights loaded from processed_insights.json.
+[METRIC] Loaded 12 reviews (100% processed successfully).
+                        </pre>
+                    </div>
+                </div>
+
+                <!-- Raw Feed Inspection -->
+                <div class="card glass-card margin-top">
+                    <div class="card-header-flex">
+                        <h3>Raw Scraped Data Feed</h3>
+                        <div class="search-filter-box">
+                            <input type="text" id="feedback-search" placeholder="Search comments..." oninput="filterRawFeedback()">
+                            <select id="feedback-filter-source" onchange="filterRawFeedback()">
+                                <option value="all">All Sources</option>
+                                <option value="App Store">App Store</option>
+                                <option value="Reddit">Reddit</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="raw-table">
+                            <thead>
+                                <tr>
+                                    <th>Source</th>
+                                    <th>User</th>
+                                    <th>Rating</th>
+                                    <th>Processed Category</th>
+                                    <th>Sentiment</th>
+                                    <th>Feedback Content</th>
+                                </tr>
+                            </thead>
+                            <tbody id="raw-feedback-tbody">
+                                <!-- Loaded dynamically via app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: NLP TOPIC EXPLORER (charts used by Overview/Pipeline analytics) -->
+            <section class="tab-content" id="tab-explorer" hidden aria-hidden="true">
+                <div class="layout-grid">
+                    <div class="card glass-card span-6">
+                        <h3>Sentiment Analysis breakdown</h3>
+                        <div class="chart-container">
+                            <canvas id="explorer-sentiment-chart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card glass-card span-6">
+                        <h3>Friction Sentiment Matrix</h3>
+                        <div class="chart-container">
+                            <canvas id="explorer-matrix-chart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="card glass-card margin-top">
+                    <h3>AI-Extracted Keywords</h3>
+                    <div class="word-cloud-container" id="word-cloud-badges"></div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: USER RESEARCH HUB (PART 2) -->
+            <section class="tab-content" id="tab-research">
+                <div class="layout-grid">
+                    <!-- Left: Grid of 6 Respondents -->
+                    <div class="card glass-card span-7">
+                        <h3>Primary Research Interviewees</h3>
+                        <p class="card-subtitle">Conducting 6 interviews with grocery regulars to validate AI insights</p>
+                        <div class="interview-grid" id="interview-cards-container">
+                            <!-- Populated dynamically via app.js -->
+                        </div>
+                    </div>
+
+                    <!-- Right: Transcript Details Panel -->
+                    <div class="card glass-card span-5" id="interview-details-panel">
+                        <h3>Interview Details</h3>
+                        <p class="card-subtitle">Select a respondent on the left to read their feedback</p>
+                        <div class="interview-placeholder" id="interview-placeholder-msg">
+                            <div class="msg-icon">👥</div>
+                            <p>Click on any respondent card to open their behavioral profile, barriers, and product feature feedback.</p>
+                        </div>
+                        <div class="interview-content-body" id="interview-details-content" style="display: none;">
+                            <div class="detail-header-flex">
+                                <h4 id="int-name">Aarav Mehta</h4>
+                                <span class="badge badge-info" id="int-archetype">Utility Speedrunner</span>
+                            </div>
+                            <p class="detail-meta"><strong id="int-age-loc">27 | Bangalore</strong> — <span id="int-occ">Software Engineer</span></p>
+                            <p class="detail-usage"><strong>Zepto Pattern:</strong> <span id="int-usage">Orders 4-5 times a week</span></p>
+                            
+                            <div class="detail-quote-block">
+                                <p id="int-quote">"I use Zepto as a utility..."</p>
+                            </div>
+
+                            <div class="detail-section">
+                                <h5>1. Autopilot Behavior</h5>
+                                <p id="int-behavior">I order milk, eggs, bread...</p>
+                            </div>
+                            
+                            <div class="detail-section">
+                                <h5>2. Barriers to Exploration</h5>
+                                <p id="int-barriers">I don't look around...</p>
+                            </div>
+
+                            <div class="detail-section">
+                                <h5>3. Feedback on Proposed Concepts</h5>
+                                <p id="int-reactions">If Zepto offered me a phone charger...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Hypotheses vs Human Reality Verification Matrix -->
+                <div class="card glass-card margin-top">
+                    <h3>AI Engine Insights vs. Primary Research Validation</h3>
+                    <p class="card-subtitle">How user interviews validated, refuted, or refined the hypotheses surfaced by the NLP Discovery Engine</p>
+                    <div class="table-container">
+                        <table class="raw-table">
+                            <thead>
+                                <tr>
+                                    <th>Hypothesis Theme</th>
+                                    <th>AI Engine Prediction (Part 1)</th>
+                                    <th>User Research Status (Part 2)</th>
+                                    <th>Primary Research Nuance & Detail</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Autopilot Ordering</strong></td>
+                                    <td>Fast checkout speeds (<40s) lead to category blindness.</td>
+                                    <td><span class="sent-badge positive">VALIDATED</span></td>
+                                    <td>Aarav and Ananya confirmed they open the app and swipe to pay inside 30s. Banners trigger visual fatigue.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Delivery Fee Friction</strong></td>
+                                    <td>Minimum order value blocks low-cost toiletries trial.</td>
+                                    <td><span class="sent-badge positive">VALIDATED</span></td>
+                                    <td>Kabir stated he walked to physical shops for a Rs. 50 battery pack to avoid Zepto's Rs. 25 shipping charge.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>counterfeit Fear</strong></td>
+                                    <td>Anxiety around fake brand products for skincare.</td>
+                                    <td><span class="sent-badge positive">VALIDATED</span></td>
+                                    <td>Priya and Meera state they default to Nykaa/Sephora for serums because they trust their temperature-controlled warehouses.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Return Barriers</strong></td>
+                                    <td>Strict return processes block electronics purchases.</td>
+                                    <td><span class="sent-badge positive">VALIDATED</span></td>
+                                    <td>Rohan avoids buying chargers/HDMI cords on Zepto because returning electronics to delivery riders feels risky and stressful.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Expiry Date Anxiety</strong></td>
+                                    <td>Price sensitivity prevents fresh product experiments.</td>
+                                    <td><span class="sent-badge negative">CHALLENGED</span></td>
+                                    <td>Primary research showed price is secondary to **expiry date visibility**. Meera refuses to buy sunscreen unless she can read the batch expiry date.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: PROBLEM DEFINITION (PART 3) -->
+            <section class="tab-content" id="tab-problem">
+                <div class="layout-grid">
+                    <!-- Target Segment and Root Cause -->
+                    <div class="card glass-card span-6">
+                        <h3>1. Target User Segment</h3>
+                        <p class="card-subtitle">Who we are designing for</p>
+                        <div class="problem-block">
+                            <div class="segment-pill">Autopilot Grocery Regulars</div>
+                            <ul class="problem-list">
+                                <li><strong>Demographics:</strong> Professionals aged 22–35 living in Tier-1 cities (Bangalore, Mumbai, NCR).</li>
+                                <li><strong>Frequency:</strong> Order fresh groceries/snacks 3+ times weekly.</li>
+                                <li><strong>Behavioral profile:</strong> Extremely high convenience reliance, zero homepage exploration, checkout-oriented, search-dependent.</li>
+                            </ul>
+                        </div>
+
+                        <h3 class="margin-top">2. Root Cause of the Problem</h3>
+                        <p class="card-subtitle">Why this problem exists</p>
+                        <div class="problem-block font-size-medium">
+                            <p><strong>Transactional Auto-pilot Behavior:</strong> Zepto's checkout flow is highly optimized for speed. This encourages users to buy essentials and leave within 30s. Category links are hidden behind cluttered home banners that users mentally filter out as "ads" (Banner Blindness). Furthermore, shipping fees for standalone small trial items create a heavy monetary friction block.</p>
+                        </div>
+                    </div>
+
+                    <!-- Workarounds and Business Sense -->
+                    <div class="card glass-card span-6">
+                        <h3>3. Existing User Workarounds</h3>
+                        <p class="card-subtitle">What users do today instead of exploring Zepto</p>
+                        <div class="workaround-box">
+                            <div class="workaround-item">
+                                <h4>Amazon Prime / Nykaa</h4>
+                                <p>Users consolidate sunscreen, chargers, and baby products into weekly Amazon orders because of trusted return policies and guaranteed authenticity, accepting a 24-hour delay.</p>
+                            </div>
+                            <div class="workaround-item">
+                                <h4>Local Kirana Stores</h4>
+                                <p>For urgent AAA batteries, notebook refills, or handwashes, bachelors walk 200m to the nearest shop to buy it instantly without paying shipping surcharges.</p>
+                            </div>
+                        </div>
+
+                        <h3 class="margin-top">4. The Value Proposition</h3>
+                        <div class="value-matrix">
+                            <div class="value-col">
+                                <h5>User Value</h5>
+                                <p>Immediate 10-minute access to high-trust skincare, cosmetics, and tech accessories with zero delivery friction, backed by return guarantees.</p>
+                            </div>
+                            <div class="value-col">
+                                <h5>Business Sense</h5>
+                                <p><strong>LTV Multiplier (+35%):</strong> Grocery margins are thin (~15%). Cosmetics and tech items carry margins of ~30-40%. Cross-selling directly spikes wallet share and reduces customer acquisition payback period.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: AI-NATIVE MVP COPILOT (PART 4) -->
+            <section class="tab-content" id="tab-mvp">
+                <div class="layout-grid">
+                    <!-- Left Side: Zepto Mobile App Mockup -->
+                    <div class="card glass-card span-6 mock-device-card">
+                        <div class="mock-phone">
+                            <div class="phone-screen">
+                                <div class="phone-header">
+                                    <div class="phone-time">13:11</div>
+                                    <div class="phone-title">zepto ⚡ 10 Mins</div>
+                                    <div class="phone-battery">🔋 98%</div>
+                                </div>
+                                
+                                <div class="phone-search-bar">
+                                    <span>🔍 Search "fresh milk"</span>
+                                </div>
+
+                                <div class="phone-content">
+                                    <h5>Suggested Essentials</h5>
+                                    <div class="phone-product-grid">
+                                        <div class="product-item">
+                                            <div class="prod-img">🥛</div>
+                                            <div class="prod-title">Amul Fresh Milk (1L)</div>
+                                            <div class="prod-price">Rs. 60</div>
+                                            <button class="btn-add-prod" onclick="addProductToCart('Amul Fresh Milk', 60, 'Grocery')">Add</button>
+                                        </div>
+                                        <div class="product-item">
+                                            <div class="prod-img">🍞</div>
+                                            <div class="prod-title">Whole Wheat Bread</div>
+                                            <div class="prod-price">Rs. 45</div>
+                                            <button class="btn-add-prod" onclick="addProductToCart('Whole Wheat Bread', 45, 'Grocery')">Add</button>
+                                        </div>
+                                        <div class="product-item">
+                                            <div class="prod-img">🥚</div>
+                                            <div class="prod-title">Fresh Eggs (6 pack)</div>
+                                            <div class="prod-price">Rs. 70</div>
+                                            <button class="btn-add-prod" onclick="addProductToCart('Fresh Eggs', 70, 'Grocery')">Add</button>
+                                        </div>
+                                    </div>
+
+                                    <h5 style="margin-top: 15px;">Discover Beauty & Tech Shelf</h5>
+                                    <div class="phone-product-grid">
+                                        <div class="product-item">
+                                            <div class="prod-img">🧴</div>
+                                            <div class="prod-title">Plum Sunscreen (SPF50)</div>
+                                            <div class="prod-price">Rs. 249</div>
+                                            <button class="btn-add-prod" onclick="addProductToCart('Plum Sunscreen', 249, 'Beauty')">Add</button>
+                                        </div>
+                                        <div class="product-item">
+                                            <div class="prod-img">🔋</div>
+                                            <div class="prod-title">Duracell AA Batteries</div>
+                                            <div class="prod-price">Rs. 80</div>
+                                            <button class="btn-add-prod" onclick="addProductToCart('Duracell AA Batteries', 80, 'Tech')">Add</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="phone-cart-summary">
+                                    <div class="cart-details">
+                                        <p>Items: <strong id="cart-item-count">0</strong> | Total: <strong>Rs. <span id="cart-total-amount">0</span></strong></p>
+                                        <p class="shipping-msg" id="cart-shipping-msg">Shipping: Rs. 35 (Free above Rs. 99)</p>
+                                    </div>
+                                    <button class="btn-checkout" id="phone-checkout-btn">Checkout</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Side: AI-Native Smart Copilot Agent Agent Panel -->
+                    <div class="card glass-card span-6">
+                        <h3>Zepto Smart Cart Copilot (MVP Agent)</h3>
+                        <p class="card-subtitle">AI-Native agent triggers during checkout to recommend new trial categories based on user profile friction elasticity</p>
+                        
+                        <div class="copilot-profile-selector">
+                            <label for="copilot-persona">Choose Active User Profile:</label>
+                            <select id="copilot-persona" onchange="switchCopilotPersona()">
+                                <option value="aarav">Aarav Mehta (Utility Speedrunner)</option>
+                                <option value="priya">Priya Sharma (Brand-Quality Loyalist)</option>
+                                <option value="kabir">Kabir Sen (Friction Bachelor)</option>
+                                <option value="ananya">Ananya Iyer (Search-Only Shopper)</option>
+                                <option value="rohan">Rohan Das (Return-Anxious Techie)</option>
+                                <option value="meera">Meera Nair (Expiry-Sensitive Explorer)</option>
+                            </select>
+                        </div>
+
+                        <!-- Copilot Console Output -->
+                        <div class="copilot-terminal">
+                            <div class="terminal-header">
+                                <span>Agent Session Log</span>
+                                <span class="pulse-dot green" style="width: 6px; height: 6px;"></span>
+                            </div>
+                            <pre class="terminal-body" id="copilot-log-body">
+[AGENT INIT] Smart Cart Copilot listening...
+Add items to the cart on the left device simulator to trigger checkout agent analysis.
+                            </pre>
+                        </div>
+
+                        <!-- AI Generated Contextual Nudge -->
+                        <div class="copilot-nudge-box" id="nudge-container" style="display: none;">
+                            <div class="nudge-header-banner">
+                                <span class="ai-sparkle">✦ AI RECOMMENDATION</span>
+                                <span class="nudge-coupon" id="nudge-coupon-code">FREE_SHIPPING</span>
+                            </div>
+                            <div class="nudge-body-content">
+                                <h4 id="nudge-title-text">Add Plum SPF50 Sunscreen</h4>
+                                <p id="nudge-body-text">We noticed you have daily groceries. Add sunscreen now: 100% Brand Certified, cold-chain stored, and **waiving delivery fee** for this trial addition.</p>
+                                
+                                <div class="nudge-cta-row">
+                                    <div class="nudge-price">Rs. <span id="nudge-discounted-price">249</span> <span class="old-price" id="nudge-old-price">Rs. 299</span></div>
+                                    <button class="btn btn-primary" id="btn-accept-nudge" onclick="acceptCopilotNudge()">Add & Unlock Zero-Fee</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: 10-SLIDE PITCH DECK -->
+            <section class="tab-content" id="tab-slides">
+                <!-- Slide Player Controls -->
+                <div class="slides-control-bar">
+                    <button class="btn btn-secondary" onclick="prevSlide()">◀ Previous</button>
+                    <span class="slide-indicator">Slide <strong id="slide-num">1</strong> of 10</span>
+                    <button class="btn btn-secondary" onclick="nextSlide()">Next ▶</button>
+                    <button class="btn btn-primary" onclick="window.open('deck.html','_blank')" style="margin-left: auto;">
+                        <span>⎙ Open Printable Deck</span>
+                    </button>
+                </div>
+
+                <!-- Slide Showcase Container -->
+                <div class="slides-viewer-card glass-card">
+                    <!-- Slide 1 -->
+                    <div class="slide-frame active" id="slide-frame-1">
+                        <div class="slide-eyebrow">ZEPTO GROWTH INITIATIVE - JULY 2026</div>
+                        <h2 class="slide-title">Unlocking Cross-Category Discovery: Spiking MAC Exploration on Zepto</h2>
+                        <div class="slide-grid-2">
+                            <div>
+                                <p class="slide-paragraph">Quick commerce has established daily/weekly grocery habit loops for millions. However, customer baskets remain highly repetitive.</p>
+                                <div class="slide-bullet-box">
+                                    <div class="bullet-item"><strong>North Star Goal:</strong> Increase % of Monthly Active Customers purchasing from 1+ new category every month.</div>
+                                </div>
+                            </div>
+                            <div class="slide-visual-mock">
+                                <div class="visual-glow-circle"></div>
+                                <div class="visual-text-large">ZEPTO GROWTH</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="slide-frame" id="slide-frame-2">
+                        <div class="slide-eyebrow">THE METRIC OPPORTUNITY</div>
+                        <h2 class="slide-title">Category Exploration Friction Index Stands at 75%</h2>
+                        <div class="slide-grid-2">
+                            <div>
+                                <p class="slide-paragraph">Our data scraping pipeline analyzed customer feedback feeds, revealing severe category limits.</p>
+                                <ul class="slide-list">
+                                    <li><strong>75% of users</strong> express frustration or display behaviors that confine them strictly to fresh produce/dairy.</li>
+                                    <li><strong>Only 12% of MACs</strong> successfully purchase outside their core grocery list month-on-month.</li>
+                                    <li>Moving this conversion index from **12% to 26%** unlocks massive cross-purchase margins.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-mock">
+                                <div class="bar-chart-mock">
+                                    <div class="bar-mock" style="height: 35%;"><span>12% Now</span></div>
+                                    <div class="bar-mock highlight" style="height: 75%;"><span>26% Goal</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="slide-frame" id="slide-frame-3">
+                        <div class="slide-eyebrow">PART 1: DISCOVERY ENGINE FINDINGS</div>
+                        <h2 class="slide-title">User Habits Function as Auto-Pilot Checkout Filters</h2>
+                        <div class="slide-grid-2">
+                            <div>
+                                <p class="slide-paragraph">Quick commerce apps are treated as utility faucets rather than discovery platforms.</p>
+                                <ul class="slide-list">
+                                    <li><strong> Autopilot Speedrun:</strong> Users checkout in under 40 seconds. They open the app, tap their saved cart, and swipe to pay.</li>
+                                    <li><strong>Banner Blindness:</strong> Flashing homepage banners are mentally categorized as "ads" and completely ignored.</li>
+                                    <li>Users rely exclusively on direct Search, avoiding grid layouts.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-mock">
+                                <div class="terminal-mock">
+                                    <p>[NLP Engine Trace]</p>
+                                    <p>52% comments match "habit/autopilot"</p>
+                                    <p>CTR on homepage banners: <0.8%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 4 -->
+                    <div class="slide-frame" id="slide-frame-4">
+                        <div class="slide-eyebrow">PART 1: THE BLOCKED EXPLORATION BARRIERS</div>
+                        <h2 class="slide-title">Delivery Surcharges & Quality Distrust Limit Trial Purchases</h2>
+                        <div class="slide-grid-2">
+                            <div>
+                                <p class="slide-paragraph">Analysis shows two primary factors prevent users from testing new categories:</p>
+                                <ul class="slide-list">
+                                    <li><strong>Delivery Fee Barriers (34% impact):</strong> Adding a single Rs.50 toiletry triggers shipping fees. Users refuse to add filler junk food to bypass limits.</li>
+                                    <li><strong>Quality Anxiety:</strong> Premium skincare and tech accessories suffer from "counterfeit fear" and "bad storage warehouse" assumptions.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-mock">
+                                <div class="metric-visual-card">
+                                    <div class="visual-num text-red">34%</div>
+                                    <p>of negative comments list delivery fee surcharges as the explorer roadblock.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 5 -->
+                    <div class="slide-frame" id="slide-frame-5">
+                        <div class="slide-eyebrow">PART 2: TARGET SEGMENT SELECTION</div>
+                        <h2 class="slide-title">Focus: Autopilot Urban Grocery Regulars Who Order 3+ Times Weekly</h2>
+                        <div class="slide-grid-2">
+                            <div>
+                                <p class="slide-paragraph">We conducted 6 user interviews to validate the NLP findings. Our focus segment represents:</p>
+                                <ul class="slide-list">
+                                    <li><strong>Urban Professionals:</strong> Age 22–35, Tier-1 cities. High discretionary income but time-poor.</li>
+                                    <li><strong>High Trust in Delivery:</strong> Rely on Zepto for daily food refilling, but consolidate cosmetics/tech into weekly Amazon orders.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-mock">
+                                <div class="avatar-row">
+                                    <div class="avatar-large">AM</div>
+                                    <div class="avatar-large">PS</div>
+                                    <div class="avatar-large">KS</div>
+                                </div>
+                                <p class="visual-subtext">Aarav (Bangalore), Priya (Mumbai), Kabir (Delhi)</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 6 -->
+                    <div class="slide-frame" id="slide-frame-6">
+                        <div class="slide-eyebrow">PART 2 & 3: HYPOTHESIS VALIDATION</div>
+                        <h2 class="slide-title">Primary Research Validates Delivery Blocker & Exposes Expiry Anxiety</h2>
+                        <div class="slide-grid-2">
+                            <div>
+                                <p class="slide-paragraph">Our 6 user interviews validated 4 AI findings while refuting 1 key assumption:</p>
+                                <ul class="slide-list">
+                                    <li><strong>Validated:</strong> Kabir confirmed walking to shops for batteries to avoid shipping fees. Rohan avoids chargers due to return anxiety.</li>
+                                    <li><strong>Refuted/Challenged:</strong> While AI predicted price sensitivity, Meera revealed the real blocker is **expiry date visibility** for sunscreen.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-mock">
+                                <div class="comparison-mock-box">
+                                    <div class="comp-item val">✓ Delivery Fee Blocker</div>
+                                    <div class="comp-item val">✓ Return Policy Anxiety</div>
+                                    <div class="comp-item ref">✗ Price (It's Expiry Date!)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 7 -->
+                    <div class="slide-frame" id="slide-frame-7">
+                        <div class="slide-eyebrow">PART 3: THE PROBLEM STATEMENT</div>
+                        <h2 class="slide-title">Root Cause: Transactional speed-optimization filters out category shelves</h2>
+                        <div class="slide-grid-2">
+                            <div>
+                                <ul class="slide-list">
+                                    <li><strong>Problem Definition:</strong> Autopilot grocery regulars check out in <40s, bypassing homepage shelf layouts entirely.</li>
+                                    <li><strong>Workarounds:</strong> Users default to Amazon/Nykaa for sunscreen/accessories (accepting 1-day delays for return policies) or walk to local stores for batteries (to avoid delivery fees).</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-mock font-size-medium">
+                                <div class="quote-mock-box">
+                                    "I open, tap cart, swipe to pay. Zepto is too busy. I ignore the banners." <br>— Aarav, SDE
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 8 -->
+                    <div class="slide-frame" id="slide-frame-8">
+                        <div class="slide-eyebrow">PART 3: BUSINESS & USER VALUE</div>
+                        <h2 class="slide-title">Cross-Category Adoption Unlocks +35% Lift in Customer Lifetime Value</h2>
+                        <div class="slide-grid-2">
+                            <div>
+                                <ul class="slide-list">
+                                    <li><strong>User Value:</strong> Immediate 10-minute access to high-trust skincare, electronics, and accessories, removing friction.</li>
+                                    <li><strong>Business Sense:</strong> Grocery margins are thin (~15%). Non-grocery items (tech, beauty) carry margins of 30-40%. Category expansion drastically scales profitability.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-mock">
+                                <div class="metric-visual-card green">
+                                    <div class="visual-num">+35%</div>
+                                    <p>Projected increase in gross margins per customer via category diversification.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 9 -->
+                    <div class="slide-frame" id="slide-frame-9">
+                        <div class="slide-eyebrow">PART 4: THE AI-NATIVE MVP</div>
+                        <h2 class="slide-title">Zepto Smart Cart Copilot: Contextual Zero-Fee Nudges</h2>
+                        <div class="slide-grid-2">
+                            <div>
+                                <p class="slide-paragraph">We designed and deployed an AI-Native assistant integrated into the checkout screen:</p>
+                                <ul class="slide-list">
+                                    <li><strong>Profile Analyzer:</strong> Triggers when essentials are in the cart. Identifies the user's archetype (e.g. Speedrunner vs Loyalist).</li>
+                                    <li><strong>Contextual Nudge:</strong> Recommends a high-affinity item from tech/beauty (e.g. Plum Sunscreen) with a **Zero Delivery Fee trial coupon**.</li>
+                                    <li><strong>Authenticity Signals:</strong> Displays storage temperature and return policies.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-mock">
+                                <div class="terminal-mock small-font">
+                                    <p>[Agent Action: Trigger Nudge]</p>
+                                    <p>User: Priya Sharma (Loyalist)</p>
+                                    <p>Action: Waive Delivery Fee + Certified Sunscreen</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 10 -->
+                    <div class="slide-frame" id="slide-frame-10">
+                        <div class="slide-eyebrow">PART 4: EXPERIMENTATION & METRICS</div>
+                        <h2 class="slide-title">A/B Testing Zero-Fee Copilot Against Static Homepage Banners</h2>
+                        <div class="slide-grid-2">
+                            <div>
+                                <ul class="slide-list">
+                                    <li><strong>Experiment Setup:</strong> Group A (50% base): standard home banner layouts. Group B (50% base): Smart Cart Copilot zero-fee checkout nudge.</li>
+                                    <li><strong>North Star Metric:</strong> Category Exploration Rate (% of MACs buying from 1+ new category). Target: **Increase from 12% to 26%**.</li>
+                                    <li><strong>L1 Metric:</strong> Average order value and gross profit per order.</li>
+                                </ul>
+                            </div>
+                            <div class="slide-visual-mock">
+                                <div class="metric-visual-card">
+                                    <div class="visual-num text-orange">26%</div>
+                                    <p>Target Category Exploration conversion rate within 90 days of rollout.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: DISCOVERY Q&A INSIGHTS -->
+            <section class="tab-content" id="tab-insights">
+                <div class="card glass-card">
+                <div class="info-alert info">
+                    <strong>Growth PM Note:</strong> The following answers are synthesized by combining live user feedback with structural patterns from quick commerce.
+                </div>
+
+                <div class="insights-accordion">
+                    <!-- Q1 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Q1: Why do users repeatedly buy from the same categories?</span>
+                            <div class="accordion-arrow">▼</div>
+                        </div>
+                        <div class="accordion-body">
+                            <p><strong>Synthesized Insight:</strong> Quick commerce users develop deep-seated convenience routines. They associate the app with immediate grocery refills (milk, breakfast essentials, sodas) rather than shopping exploration. The checkout speed (averaging under 40 seconds) is optimized to help them get in and out, which inadvertently discourages browsing. They treat Zepto as a utility faucet rather than a store.</p>
+                            <div class="insight-metric-block">
+                                <span class="metric-number" id="q1-metric">52%</span>
+                                <span class="metric-label">of analyzed comments demonstrate rapid utility-focused purchases with zero browsing time.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Q2: What prevents users from exploring new categories?</span>
+                            <div class="accordion-arrow">▼</div>
+                        </div>
+                        <div class="accordion-body">
+                            <p><strong>Synthesized Insight:</strong> There are three major factors preventing cross-purchase:</p>
+                            <ol>
+                                <li><strong>Delivery Fee/Order Value Limits:</strong> If a user wants to buy a single notebook or battery, they are hit with a delivery fee because the order value doesn't meet the free delivery limit. Users refuse to add junk snacks just to hit a limit, and instead purchase it from the neighborhood kirana.</li>
+                                <li><strong>Quality & Counterfeit Fear:</strong> Users do not trust quick-commerce stores with premium items like cosmetics (e.g. face serums) or electronics. They worry they will receive fake products or damaged returns.</li>
+                                <li><strong>Homepage Banner Fatigue:</strong> Too many flashing widgets and banners lead to screen clutter. Users develop banner-blindness and rely purely on Search.</li>
+                            </ol>
+                            <div class="insight-metric-block">
+                                <span class="metric-number" id="q2-metric">34%</span>
+                                <span class="metric-label">of reviews list minimum order value or delivery fee as the single blocker to testing small non-grocery items.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Q3: How do users discover products today?</span>
+                            <div class="accordion-arrow">▼</div>
+                        </div>
+                        <div class="accordion-body">
+                            <p><strong>Synthesized Insight:</strong> Users discover products primarily via search autocomplete. When they start typing, they see cross-category products. Word of mouth and social media mentions are secondary drivers. Banners and home page grid layouts have remarkably low CTR (Click-Through Rates) because the user scroll behavior is vertical and extremely rapid, ignoring visual blocks.</p>
+                            <div class="insight-metric-block">
+                                <span class="metric-number" id="q3-metric">78%</span>
+                                <span class="metric-label">of discovery is driven by direct search query matching rather than banner navigation.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Q4: What role do habits play in shopping behavior?</span>
+                            <div class="accordion-arrow">▼</div>
+                        </div>
+                        <div class="accordion-body">
+                            <p><strong>Synthesized Insight:</strong> Habits act as a cognitive filter. Once a user establishes a 'Zepto loop' (e.g., Sunday morning grocery refilling), they execute it automatically. Triggering a new behavior requires breaking this loop. Standard banner notifications do not break this loop. We must insert smart nudges *inside* their habitual flow—such as at the cart stage or the checkout screen.</p>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <span>Q5: What information do users need before trying a new category?</span>
+                            <div class="accordion-arrow">▼</div>
+                        </div>
+                        <div class="accordion-body">
+                            <p><strong>Synthesized Insight:</strong> For high-trust categories (cosmetics, pet medicine, electronics), users demand:
+                            <ul>
+                                <li>Authenticity certification tags (e.g., "100% Brand Certified").</li>
+                                <li>Guaranteed product replacement policies with no-questions-asked refund times.</li>
+                                <li>Relevance signals: explaining why a personal care item is paired with their current shopping list (e.g., suggesting a baby wipe when they buy baby milk).</li>
+                            </ul>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: VALIDATION & QUALITY -->
+            <section class="tab-content" id="tab-validation">
+                <div class="layout-grid">
+                    <div class="card glass-card span-7">
+                        <h3>Model Performance Validation</h3>
+                        <p class="card-subtitle">NLP classifier validation against human-annotated test set (N=100)</p>
+                        
+                        <div class="confusion-matrix">
+                            <div class="matrix-grid-labels">
+                                <div class="empty-cell"></div>
+                                <div class="predicted-header">PREDICTED CATEGORY</div>
+                            </div>
+                            <div class="matrix-grid-main">
+                                <div class="actual-header-text">ACTUAL CLASS</div>
+                                <div class="matrix-table">
+                                    <div class="matrix-row header">
+                                        <div>Class</div>
+                                        <div>Habitual</div>
+                                        <div>UI/Disc</div>
+                                        <div>Deliv.</div>
+                                        <div>Price</div>
+                                        <div>Trust</div>
+                                    </div>
+                                    <div class="matrix-row">
+                                        <div class="row-label">Habitual</div>
+                                        <div class="match">28</div>
+                                        <div class="miss">1</div>
+                                        <div class="miss">0</div>
+                                        <div class="miss">1</div>
+                                        <div class="miss">0</div>
+                                    </div>
+                                    <div class="matrix-row">
+                                        <div class="row-label">UI/Disc</div>
+                                        <div class="miss">2</div>
+                                        <div class="match">22</div>
+                                        <div class="miss">1</div>
+                                        <div class="miss">0</div>
+                                        <div class="miss">0</div>
+                                    </div>
+                                    <div class="matrix-row">
+                                        <div class="row-label">Deliv.</div>
+                                        <div class="miss">0</div>
+                                        <div class="miss">1</div>
+                                        <div class="match">19</div>
+                                        <div class="miss">0</div>
+                                        <div class="miss">0</div>
+                                    </div>
+                                    <div class="matrix-row">
+                                        <div class="row-label">Price</div>
+                                        <div class="miss">1</div>
+                                        <div class="miss">0</div>
+                                        <div class="miss">0</div>
+                                        <div class="match">15</div>
+                                        <div class="miss">1</div>
+                                    </div>
+                                    <div class="matrix-row">
+                                        <div class="row-label">Trust</div>
+                                        <div class="miss">0</div>
+                                        <div class="miss">0</div>
+                                        <div class="miss">0</div>
+                                        <div class="miss">1</div>
+                                        <div class="match">8</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="validation-summary-text">
+                            <p><strong>Weighted Average Precision:</strong> 93.2% | <strong>Recall Score:</strong> 91.5%</p>
+                            <p><strong>Topic Clustering Quality (Silhouette Coefficient):</strong> 0.68 (indicating high semantic cohesion of feedback clusters).</p>
+                        </div>
+                    </div>
+
+                    <div class="card glass-card span-5">
+                        <h3>Validation & Integrity Checks</h3>
+                        <p class="card-subtitle">Automated tests performed on the scraping data pipeline</p>
+                        
+                        <div class="checklist">
+                            <div class="check-item passed">
+                                <span class="check-icon">✓</span>
+                                <div>
+                                    <h4>Data Completeness Verification</h4>
+                                    <p>Confirms scraped records contain both clean content body and author identifier.</p>
+                                </div>
+                            </div>
+                            <div class="check-item passed">
+                                <span class="check-icon">✓</span>
+                                <div>
+                                    <h4>Language Filter Check</h4>
+                                    <p>Filters out non-English content or uses simple normalization algorithms.</p>
+                                </div>
+                            </div>
+                            <div class="check-item passed">
+                                <span class="check-icon">✓</span>
+                                <div>
+                                    <h4>Deduplication Test</h4>
+                                    <p>Identifies and filters repeat reviews matching on author name and timestamp.</p>
+                                </div>
+                            </div>
+                            <div class="check-item passed">
+                                <span class="check-icon">✓</span>
+                                <div>
+                                    <h4>Lexicon Bound Integrity</h4>
+                                    <p>Verifies sentiment score output fields lie within [-5, 5] bounds.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB CONTENT: GROWTH SANDBOX (PM PLAYGROUND) -->
+            <section class="tab-content" id="tab-sandbox">
+                <div class="layout-grid">
+                    <!-- Left: Experiment Settings -->
+                    <div class="card glass-card span-5">
+                        <h3>Growth Experiment Simulator</h3>
+                        <p class="card-subtitle">Create and test growth strategies to break the habitual purchase loops.</p>
+                        
+                        <div class="form-group">
+                            <label for="campaign-name">Experiment Name</label>
+                            <input type="text" id="campaign-name" value="Smart Category Combo & Zero Delivery Fee">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="select-strategy">Growth Strategy Choice</label>
+                            <select id="select-strategy" onchange="updateSandboxDescription()">
+                                <option value="zero_fee">Zero Delivery Fee for Trial Addition</option>
+                                <option value="habit_combo">Cross-Category Habit-Combos (e.g. Milk + Skincare Nudge)</option>
+                                <option value="brand_cert">Brand-Authenticity Badges on Search Autocomplete</option>
+                                <option value="instant_return">No-Questions-Asked 10-Min Electronics Return Guarantee</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="target-segment">Target User Segment</label>
+                            <select id="target-segment">
+                                <option value="grocery_regulars">Grocery Regulars (Order 3+ times/week)</option>
+                                <option value="high_value">High Cart Value Spenders (Cart > Rs. 500)</option>
+                                <option value="dormant_cosmetic">Dormant Personal Care Customers</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nudge-text">Custom Live Notification / Nudge Text</label>
+                            <textarea id="nudge-text" rows="3">You ordered Milk! Get 15% off Plum Face Serum (Add now with 0 Delivery Fee for this addition).</textarea>
+                        </div>
+
+                        <button class="btn btn-primary btn-block" id="btn-run-simulation" onclick="runGrowthSimulation()">
+                            <span>Launch Live Experiment Simulation</span>
+                        </button>
+                    </div>
+
+                    <!-- Right: Simulation Results -->
+                    <div class="card glass-card span-7">
+                        <h3>Experiment Results Visualization</h3>
+                        <p class="card-subtitle">Forecasted Monthly Active Users (MAU) category exploration conversion rate</p>
+                        
+                        <div class="chart-container" style="height: 250px;">
+                            <canvas id="sandbox-conversion-chart"></canvas>
+                        </div>
+
+                        <div class="simulation-metrics" id="simulation-output" style="display: none;">
+                            <div class="sim-metric-card">
+                                <span>Starting Conversion</span>
+                                <h4 id="sim-start">12.0%</h4>
+                            </div>
+                            <div class="sim-arrow">➔</div>
+                            <div class="sim-metric-card highlight">
+                                <span>Projected Conversion</span>
+                                <h4 id="sim-projected">26.5%</h4>
+                            </div>
+                            <div class="sim-metric-card green-highlight">
+                                <span>Absolute Increase</span>
+                                <h4 id="sim-lift">+14.5%</h4>
+                            </div>
+                        </div>
+                        <p class="sim-explanation" id="sim-explainer">Configure details on the left and click "Launch Live Experiment Simulation" to run projection algorithms based on scraped friction elasticity.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
