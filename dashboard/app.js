@@ -5,6 +5,14 @@ let dashboardData = null;
 let charts = {};
 let activeTab = 'overview';
 
+// MVP cart state (must init before any #mvp hash routing)
+let cart = [];
+let cartTotal = 0;
+let cartCategories = new Set();
+let isNudgeActive = false;
+let isAgentRunning = false;
+let activeCopilotPersona = 'aarav';
+
 // Default Nudge texts for the Sandbox Strategy dropdown
 const STRATEGY_TEMPLATES = {
     zero_fee: "You ordered Milk! Get 15% off Plum Face Serum (Add now with 0 Delivery Fee for this addition).",
@@ -24,11 +32,110 @@ const STRATEGY_LIFTS = {
     instant_return: 9.8
 };
 
-// Initialize Dashboard
-setupAccordions();
-loadDashboardData();
-handleHashRoute();
-window.addEventListener('hashchange', handleHashRoute);
+const COPILOT_LIVELOGS = {
+    aarav: [
+        "[INGEST] Analyzing Aarav's cart... Items: Groceries. Grocery inertia score: 94%.",
+        "[EXPLORE] Category exploration profile: Autopilot Checkout.",
+        "[PREDICTION] High category cross-purchase probability on: Tech Accessories.",
+        "[FRICTION] Barrier identified: Delivery Fee & Search blind spots.",
+        "[TRIGGER] Generating checkout-stage nudge: Boat Fast USB-C Charger.",
+        "[NUDGE] Dynamic Offer: Waiving shipping surcharge (Zero-Fee Trial unlocked)."
+    ],
+    priya: [
+        "[INGEST] Analyzing Priya's cart... Items: Groceries. Grocery inertia score: 86%.",
+        "[EXPLORE] Category exploration profile: Quality/Trust Bound.",
+        "[PREDICTION] High category cross-purchase probability on: Skincare/Beauty.",
+        "[FRICTION] Barrier identified: Counterfeit & warehouse degradation fear.",
+        "[TRIGGER] Generating autocomplete checkout nudge: Plum SPF50 Sunscreen.",
+        "[NUDGE] Dynamic Offer: Certifying warehouse temperature (21°C cold chain guarantee) + 10-Min refund."
+    ],
+    kabir: [
+        "[INGEST] Analyzing Kabir's cart... Items: Soda/Noodles. Cart Value check.",
+        "[EXPLORE] Category exploration profile: Shipping Fee Restricted.",
+        "[PREDICTION] High category cross-purchase probability on: Household utility.",
+        "[FRICTION] Barrier identified: Delivery surcharge on standalone items.",
+        "[TRIGGER] Generating cart nudge: Duracell AA Batteries.",
+        "[NUDGE] Dynamic Offer: First-trial Category Waiver (Rs. 0 Delivery Fee for batteries addition)."
+    ],
+    ananya: [
+        "[INGEST] Analyzing Ananya's cart... Household grocery restock detected.",
+        "[EXPLORE] Category exploration profile: Search-Only Autocomplete Shopper.",
+        "[PREDICTION] Affinity: Baby Care adjacencies (milk → baby lotion).",
+        "[FRICTION] Barrier identified: Homepage banner blindness.",
+        "[TRIGGER] Checkout nudge: Himalaya Baby Lotion with Quick-Add.",
+        "[NUDGE] Zero-Fee Trial + search-style relevance rationale shown."
+    ],
+    rohan: [
+        "[INGEST] Analyzing Rohan's cart... Breakfast groceries detected.",
+        "[EXPLORE] Category exploration profile: Return-Anxious Techie.",
+        "[PREDICTION] Affinity: Electronics accessories with instant return.",
+        "[FRICTION] Barrier identified: Stressful return-to-rider process.",
+        "[TRIGGER] Checkout nudge: Boat USB-C Cable + Instant Return badge.",
+        "[NUDGE] 10-Minute hassle-free return guarantee unlocked."
+    ],
+    meera: [
+        "[INGEST] Analyzing Meera's cart... Late-night snacks detected.",
+        "[EXPLORE] Category exploration profile: Sensory-Seeking Explorer.",
+        "[PREDICTION] Affinity: Beauty with batch transparency.",
+        "[FRICTION] Barrier identified: Hidden expiry dates on product cards.",
+        "[TRIGGER] Checkout nudge: Minimalist Sunscreen with batch expiry visible.",
+        "[NUDGE] Expiry 11/2027 shown + Zero-Fee Beauty Trial."
+    ]
+};
+
+const COPILOT_NUDGES = {
+    aarav: {
+        title: "Add Boat USB-C Fast Charger",
+        body: "Your autopilot basket qualifies for an instant Tech accessory upgrade. Add this charger now with <strong>Zero Delivery Fee</strong>.",
+        price: 249,
+        oldPrice: 299,
+        coupon: "TECH_TRIAL"
+    },
+    priya: {
+        title: "Add Plum SPF50 Sunscreen",
+        body: "100% Brand Certified. Stored under cold-chain standards (21°C) at local dark store. Add now with <strong>no-questions-asked doorstep refund</strong>.",
+        price: 249,
+        oldPrice: 299,
+        coupon: "BEAUTY_TRUST"
+    },
+    kabir: {
+        title: "Add Duracell AA Batteries (4 Pack)",
+        body: "Batteries are cataloged in our utility section. Unlock this trial pack with <strong>Free Shipping</strong> (delivery fee waived for this addition).",
+        price: 80,
+        oldPrice: 100,
+        coupon: "UTILITY_FREE"
+    },
+    ananya: {
+        title: "Add Himalaya Baby Lotion",
+        body: "Because you restock milk often, try baby care next. <strong>Zero Delivery Fee</strong> on this first trial add.",
+        price: 199,
+        oldPrice: 249,
+        coupon: "BABY_TRIAL"
+    },
+    rohan: {
+        title: "Add Boat USB-C Cable",
+        body: "Tech accessory with <strong>Instant 10-Minute Return Guarantee</strong>. Zero-fee trial applied.",
+        price: 149,
+        oldPrice: 199,
+        coupon: "RETURN_SAFE"
+    },
+    meera: {
+        title: "Add Minimalist SPF50 (Batch Expiry 11/2027)",
+        body: "Exact batch expiry shown on card. Cold-chain stored. <strong>Zero Delivery Fee</strong> beauty trial.",
+        price: 299,
+        oldPrice: 349,
+        coupon: "EXPIRY_TRUST"
+    }
+};
+
+const PERSONA_FRICTION = {
+    aarav: 0,
+    priya: 1,
+    kabir: 0,
+    ananya: 0,
+    rohan: 2,
+    meera: 3
+};
 
 function handleHashRoute() {
     const hash = (window.location.hash || '#overview').replace('#', '').toLowerCase();
@@ -233,8 +340,14 @@ function switchTab(tabId) {
     } else if (tabId === 'mvp') {
         title.innerText = "AI-Native Smart Cart Copilot MVP";
         subtitle.innerText = "Test-drive the checkout-stage recommendation agent in real-time";
-        resetCopilotCart();
-        highlightFrictionChips();
+        const select = document.getElementById('copilot-persona');
+        if (select) activeCopilotPersona = select.value;
+        // Only hard-reset when entering MVP from another tab
+        if (activeTab !== 'mvp') {
+            resetCopilotCart();
+        } else {
+            highlightFrictionChips();
+        }
     } else if (tabId === 'slides') {
         title.innerText = "Graduation Pitch Slide Deck";
         subtitle.innerText = "10 slides detailing PM research, problem framing and MVP validation";
@@ -372,116 +485,12 @@ function showInterviewDetails(id) {
 // ==========================================
 // PART 4: AI-NATIVE MVP SIMULATOR CONTROLLER
 // ==========================================
-let cart = [];
-let cartTotal = 0;
-let cartCategories = new Set();
-let isNudgeActive = false;
-let activeCopilotPersona = 'aarav';
-
-const COPILOT_LIVELOGS = {
-    aarav: [
-        "[INGEST] Analyzing Aarav's cart... Items: Groceries. Grocery inertia score: 94%.",
-        "[EXPLORE] Category exploration profile: Autopilot Checkout.",
-        "[PREDICTION] High category cross-purchase probability on: Tech Accessories.",
-        "[FRICTION] Barrier identified: Delivery Fee & Search blind spots.",
-        "[TRIGGER] Generating checkout-stage nudge: Boat Fast USB-C Charger.",
-        "[NUDGE] Dynamic Offer: Waiving shipping surcharge (Zero-Fee Trial unlocked)."
-    ],
-    priya: [
-        "[INGEST] Analyzing Priya's cart... Items: Groceries. Grocery inertia score: 86%.",
-        "[EXPLORE] Category exploration profile: Quality/Trust Bound.",
-        "[PREDICTION] High category cross-purchase probability on: Skincare/Beauty.",
-        "[FRICTION] Barrier identified: Counterfeit & warehouse degradation fear.",
-        "[TRIGGER] Generating autocomplete checkout nudge: Plum SPF50 Sunscreen.",
-        "[NUDGE] Dynamic Offer: Certifying warehouse temperature (21°C cold chain guarantee) + 10-Min refund."
-    ],
-    kabir: [
-        "[INGEST] Analyzing Kabir's cart... Items: Soda/Noodles. Cart Value < Rs. 99.",
-        "[EXPLORE] Category exploration profile: Shipping Fee Restricted.",
-        "[PREDICTION] High category cross-purchase probability on: Household utility.",
-        "[FRICTION] Barrier identified: Delivery surcharge on standalone items.",
-        "[TRIGGER] Generating cart nudge: Duracell AA Batteries.",
-        "[NUDGE] Dynamic Offer: First-trial Category Waiver (Rs. 0 Delivery Fee for batteries addition)."
-    ],
-    ananya: [
-        "[INGEST] Analyzing Ananya's cart... Household grocery restock detected.",
-        "[EXPLORE] Category exploration profile: Search-Only Autocomplete Shopper.",
-        "[PREDICTION] Affinity: Baby Care adjacencies (milk → baby lotion).",
-        "[FRICTION] Barrier identified: Homepage banner blindness.",
-        "[TRIGGER] Checkout nudge: Himalaya Baby Lotion with Quick-Add.",
-        "[NUDGE] Zero-Fee Trial + search-style relevance rationale shown."
-    ],
-    rohan: [
-        "[INGEST] Analyzing Rohan's cart... Breakfast groceries detected.",
-        "[EXPLORE] Category exploration profile: Return-Anxious Techie.",
-        "[PREDICTION] Affinity: Electronics accessories with instant return.",
-        "[FRICTION] Barrier identified: Stressful return-to-rider process.",
-        "[TRIGGER] Checkout nudge: Boat USB-C Cable + Instant Return badge.",
-        "[NUDGE] 10-Minute hassle-free return guarantee unlocked."
-    ],
-    meera: [
-        "[INGEST] Analyzing Meera's cart... Late-night snacks detected.",
-        "[EXPLORE] Category exploration profile: Sensory-Seeking Explorer.",
-        "[PREDICTION] Affinity: Beauty with batch transparency.",
-        "[FRICTION] Barrier identified: Hidden expiry dates on product cards.",
-        "[TRIGGER] Checkout nudge: Minimalist Sunscreen with batch expiry visible.",
-        "[NUDGE] Expiry 11/2027 shown + Zero-Fee Beauty Trial."
-    ]
-};
-
-const COPILOT_NUDGES = {
-    aarav: {
-        title: "Add Boat USB-C Fast Charger",
-        body: "Your autopilot basket qualifies for an instant Tech accessory upgrade. Add this charger now with <strong>Zero Delivery Fee</strong>.",
-        price: 249,
-        oldPrice: 299,
-        coupon: "TECH_TRIAL"
-    },
-    priya: {
-        title: "Add Plum SPF50 Sunscreen",
-        body: "100% Brand Certified. Stored under cold-chain standards (21°C) at local dark store. Add now with <strong>no-questions-asked doorstep refund</strong>.",
-        price: 249,
-        oldPrice: 299,
-        coupon: "BEAUTY_TRUST"
-    },
-    kabir: {
-        title: "Add Duracell AA Batteries (4 Pack)",
-        body: "Batteries are cataloged in our utility section. Unlock this trial pack with <strong>Free Shipping</strong> (delivery fee waived for this addition).",
-        price: 80,
-        oldPrice: 100,
-        coupon: "UTILITY_FREE"
-    },
-    ananya: {
-        title: "Add Himalaya Baby Lotion",
-        body: "Because you restock milk often, try baby care next. <strong>Zero Delivery Fee</strong> on this first trial add.",
-        price: 199,
-        oldPrice: 249,
-        coupon: "BABY_TRIAL"
-    },
-    rohan: {
-        title: "Add Boat USB-C Cable",
-        body: "Tech accessory with <strong>Instant 10-Minute Return Guarantee</strong>. Zero-fee trial applied.",
-        price: 149,
-        oldPrice: 199,
-        coupon: "RETURN_SAFE"
-    },
-    meera: {
-        title: "Add Minimalist SPF50 (Batch Expiry 11/2027)",
-        body: "Exact batch expiry shown on card. Cold-chain stored. <strong>Zero Delivery Fee</strong> beauty trial.",
-        price: 299,
-        oldPrice: 349,
-        coupon: "EXPIRY_TRUST"
-    }
-};
-
-const PERSONA_FRICTION = {
-    aarav: 0,
-    priya: 1,
-    kabir: 0,
-    ananya: 0,
-    rohan: 2,
-    meera: 3
-};
+function appendCopilotLog(line) {
+    const logs = document.getElementById('copilot-log-body');
+    if (!logs) return;
+    logs.textContent = `${logs.textContent}\n${line}`;
+    logs.scrollTop = logs.scrollHeight;
+}
 
 function highlightFrictionChips() {
     const chips = document.querySelectorAll('.friction-chip');
@@ -495,112 +504,145 @@ function setNudgeIdleVisible(visible) {
     if (idle) idle.classList.toggle('hidden', !visible);
 }
 
+function resetIdleCopy() {
+    const idle = document.getElementById('nudge-idle');
+    if (!idle) return;
+    const h4 = idle.querySelector('h4');
+    const p = idle.querySelector('p');
+    if (h4) h4.innerText = 'Waiting for cart signal';
+    if (p) p.innerText = 'When groceries hit the cart, Copilot matches the persona’s friction and renders a zero-fee trial card here.';
+}
+
 function resetCopilotCart() {
     cart = [];
     cartTotal = 0;
-    cartCategories.clear();
+    cartCategories = new Set();
     isNudgeActive = false;
-    document.getElementById('cart-item-count').innerText = '0';
-    document.getElementById('cart-total-amount').innerText = '0';
-    document.getElementById('cart-shipping-msg').innerText = 'Shipping ₹35 · free above ₹99';
-    document.getElementById('nudge-container').style.display = 'none';
-    setNudgeIdleVisible(true);
-    highlightFrictionChips();
-    
+    isAgentRunning = false;
+
+    const countEl = document.getElementById('cart-item-count');
+    const totalEl = document.getElementById('cart-total-amount');
+    const shipEl = document.getElementById('cart-shipping-msg');
+    const nudgeEl = document.getElementById('nudge-container');
     const logs = document.getElementById('copilot-log-body');
-    logs.innerText = `[AGENT INIT] Smart Cart Copilot listening…\nAdd a grocery item on the left to trigger checkout analysis.`;
+
+    if (countEl) countEl.innerText = '0';
+    if (totalEl) totalEl.innerText = '0';
+    if (shipEl) shipEl.innerText = 'Shipping ₹35 · free above ₹99';
+    if (nudgeEl) nudgeEl.style.display = 'none';
+    setNudgeIdleVisible(true);
+    resetIdleCopy();
+    highlightFrictionChips();
+    const acceptBtn = document.getElementById('btn-accept-nudge');
+    if (acceptBtn) {
+        acceptBtn.disabled = false;
+        acceptBtn.innerText = 'Add & unlock zero-fee';
+    }
+    if (logs) {
+        logs.textContent = '[AGENT INIT] Smart Cart Copilot listening…\nAdd any grocery item on the left to trigger checkout analysis.';
+    }
 }
 
 function switchCopilotPersona() {
-    activeCopilotPersona = document.getElementById('copilot-persona').value;
+    const select = document.getElementById('copilot-persona');
+    activeCopilotPersona = select ? select.value : 'aarav';
     resetCopilotCart();
-    const logs = document.getElementById('copilot-log-body');
-    logs.innerText = `[PERSONA MOD] Active simulation: ${activeCopilotPersona.toUpperCase()}\nSmart Cart Copilot listening…`;
+    appendCopilotLog(`[PERSONA MOD] Active simulation: ${activeCopilotPersona.toUpperCase()}`);
 }
 
 async function addProductToCart(name, price, category) {
-    // Add item
-    cart.push({ name, price, category });
-    cartTotal += price;
-    cartCategories.add(category);
-    
-    // Update phone UI
-    document.getElementById('cart-item-count').innerText = cart.length;
-    document.getElementById('cart-total-amount').innerText = cartTotal;
-    
-    if (cartTotal >= 99) {
-        document.getElementById('cart-shipping-msg').innerText = "Shipping free · over ₹99";
-    } else {
-        document.getElementById('cart-shipping-msg').innerText = "Shipping ₹35 · free above ₹99";
-    }
+    try {
+        cart.push({ name, price, category });
+        cartTotal += price;
+        cartCategories.add(category);
 
-    // Trigger AI Copilot agent logging
-    const logs = document.getElementById('copilot-log-body');
-    logs.innerHTML += `\n[CART ADD] Added ${name} (Rs. ${price}) to basket.`;
-    logs.scrollTop = logs.scrollHeight;
+        const countEl = document.getElementById('cart-item-count');
+        const totalEl = document.getElementById('cart-total-amount');
+        const shipEl = document.getElementById('cart-shipping-msg');
+        if (countEl) countEl.innerText = String(cart.length);
+        if (totalEl) totalEl.innerText = String(cartTotal);
+        if (shipEl) {
+            shipEl.innerText = cartTotal >= 99
+                ? 'Shipping free · over ₹99'
+                : 'Shipping ₹35 · free above ₹99';
+        }
 
-    // Run AI Agent Analysis if groceries are in cart and nudge is not yet active
-    if (!isNudgeActive && cartCategories.has('Grocery')) {
-        isNudgeActive = true;
-        await runCopilotAgent();
+        appendCopilotLog(`[CART ADD] Added ${name} (₹${price}) · ${category}`);
+
+        // Trigger when groceries are present OR on first cart item (demo-friendly)
+        const shouldTrigger = !isNudgeActive && !isAgentRunning &&
+            (cartCategories.has('Grocery') || cart.length === 1);
+
+        if (shouldTrigger) {
+            if (!cartCategories.has('Grocery')) {
+                appendCopilotLog('[HINT] Tip: grocery items unlock the strongest cross-category nudge. Running persona agent anyway…');
+            }
+            isNudgeActive = true;
+            await runCopilotAgent();
+        }
+    } catch (err) {
+        console.error('addProductToCart failed:', err);
+        appendCopilotLog(`[ERROR] ${err.message}`);
     }
 }
 
 async function runCopilotAgent() {
-    const logs = document.getElementById('copilot-log-body');
-    const logsList = COPILOT_LIVELOGS[activeCopilotPersona] || [];
-    
+    if (isAgentRunning) return;
+    isAgentRunning = true;
+
+    const logsList = COPILOT_LIVELOGS[activeCopilotPersona] || COPILOT_LIVELOGS.aarav;
+
     for (let i = 0; i < logsList.length; i++) {
-        await new Promise(res => setTimeout(res, 500));
-        logs.innerHTML += `\n` + logsList[i];
-        logs.scrollTop = logs.scrollHeight;
+        await new Promise(res => setTimeout(res, 350));
+        appendCopilotLog(logsList[i]);
     }
 
-    // Show Nudge card
-    await new Promise(res => setTimeout(res, 200));
-    const nudge = COPILOT_NUDGES[activeCopilotPersona];
-    if (nudge) {
-        document.getElementById('nudge-title-text').innerText = nudge.title;
-        document.getElementById('nudge-body-text').innerHTML = nudge.body;
-        document.getElementById('nudge-discounted-price').innerText = nudge.price;
-        document.getElementById('nudge-old-price').innerText = `Rs. ${nudge.oldPrice}`;
-        document.getElementById('nudge-coupon-code').innerText = nudge.coupon;
-        
-        document.getElementById('nudge-container').style.display = 'block';
-        setNudgeIdleVisible(false);
-        logs.innerHTML += `\n[NUDGE RENDER] Contextual check-out card rendered to user device.`;
-        logs.scrollTop = logs.scrollHeight;
-    }
+    await new Promise(res => setTimeout(res, 150));
+    const nudge = COPILOT_NUDGES[activeCopilotPersona] || COPILOT_NUDGES.aarav;
+    const titleEl = document.getElementById('nudge-title-text');
+    const bodyEl = document.getElementById('nudge-body-text');
+    const priceEl = document.getElementById('nudge-discounted-price');
+    const oldEl = document.getElementById('nudge-old-price');
+    const couponEl = document.getElementById('nudge-coupon-code');
+    const nudgeEl = document.getElementById('nudge-container');
+
+    if (titleEl) titleEl.innerText = nudge.title;
+    if (bodyEl) bodyEl.innerHTML = nudge.body;
+    if (priceEl) priceEl.innerText = nudge.price;
+    if (oldEl) oldEl.innerText = `₹${nudge.oldPrice}`;
+    if (couponEl) couponEl.innerText = nudge.coupon;
+    if (nudgeEl) nudgeEl.style.display = 'block';
+    setNudgeIdleVisible(false);
+    appendCopilotLog('[NUDGE RENDER] Contextual checkout card ready — accept to unlock zero-fee trial.');
+    isAgentRunning = false;
 }
 
 function acceptCopilotNudge() {
-    const nudge = COPILOT_NUDGES[activeCopilotPersona];
+    const nudge = COPILOT_NUDGES[activeCopilotPersona] || COPILOT_NUDGES.aarav;
     if (!nudge) return;
 
-    // Add nudge item to cart
     cart.push({ name: nudge.title, price: nudge.price, category: 'Cross-Trial' });
     cartTotal += nudge.price;
-    
-    // Update phone UI - Zero delivery fee is guaranteed!
-    document.getElementById('cart-item-count').innerText = cart.length;
-    document.getElementById('cart-total-amount').innerText = cartTotal;
-    
-    document.getElementById('cart-shipping-msg').innerHTML = "Shipping: <strong>FREE (Zero-Fee Trial)</strong>";
 
-    // Hide nudge, restore idle hint lightly
-    document.getElementById('nudge-container').style.display = 'none';
-    setNudgeIdleVisible(true);
-    const idle = document.getElementById('nudge-idle');
-    if (idle) {
-        idle.querySelector('h4').innerText = 'Trial unlocked';
-        idle.querySelector('p').innerText = 'Cross-category item added with zero delivery fee. Switch persona and reset by changing the profile dropdown.';
+    const countEl = document.getElementById('cart-item-count');
+    const totalEl = document.getElementById('cart-total-amount');
+    const shipEl = document.getElementById('cart-shipping-msg');
+    if (countEl) countEl.innerText = String(cart.length);
+    if (totalEl) totalEl.innerText = String(cartTotal);
+    if (shipEl) shipEl.innerHTML = 'Shipping: <strong>FREE (Zero-Fee Trial)</strong>';
+
+    appendCopilotLog('[NUDGE ACCEPTED] Zero-fee trial coupon unlocked.');
+    appendCopilotLog(`[CONVERSION SUCCESS] Added ${nudge.title}. Category inertia broken!`);
+
+    const titleEl = document.getElementById('nudge-title-text');
+    const bodyEl = document.getElementById('nudge-body-text');
+    const btn = document.getElementById('btn-accept-nudge');
+    if (titleEl) titleEl.innerText = 'Trial unlocked ✓';
+    if (bodyEl) bodyEl.innerHTML = `<strong>${nudge.title}</strong> is in your cart with zero delivery fee. Use <em>Reset demo</em> or change persona to run again.`;
+    if (btn) {
+        btn.disabled = true;
+        btn.innerText = 'Added to cart';
     }
-
-    // Terminal log completion
-    const logs = document.getElementById('copilot-log-body');
-    logs.innerHTML += `\n[NUDGE ACCEPTED] User unlocked cross-category trial coupon.`;
-    logs.innerHTML += `\n[CONVERSION SUCCESS] Added ${nudge.title} to cart. Category inertia broken!`;
-    logs.scrollTop = logs.scrollHeight;
 }
 
 // ==========================================
@@ -691,7 +733,9 @@ function initCharts() {
     const fontColor = '#a0aec0';
 
     // 1. Theme Distribution Chart (Overview Tab)
-    const ctxTheme = document.getElementById('overview-theme-chart').getContext('2d');
+    const themeCanvas = document.getElementById('overview-theme-chart');
+    if (!themeCanvas) return;
+    const ctxTheme = themeCanvas.getContext('2d');
     const categories = Object.keys(dashboardData.categories.distribution);
     const counts = Object.values(dashboardData.categories.distribution);
     
@@ -728,7 +772,9 @@ function initCharts() {
     });
 
     // 2. Sentiment Breakdown Chart (NLP Explorer Tab)
-    const ctxSentiment = document.getElementById('explorer-sentiment-chart').getContext('2d');
+    const sentCanvas = document.getElementById('explorer-sentiment-chart');
+    if (!sentCanvas) return;
+    const ctxSentiment = sentCanvas.getContext('2d');
     const sentLabels = Object.keys(dashboardData.meta.sentiments);
     const sentValues = Object.values(dashboardData.meta.sentiments);
     
@@ -757,7 +803,9 @@ function initCharts() {
     });
 
     // 3. Stacked Friction Matrix Chart (NLP Explorer Tab)
-    const ctxMatrix = document.getElementById('explorer-matrix-chart').getContext('2d');
+    const matrixCanvas = document.getElementById('explorer-matrix-chart');
+    if (!matrixCanvas) return;
+    const ctxMatrix = matrixCanvas.getContext('2d');
     const matCategories = Object.keys(dashboardData.categories.sentiment_matrix);
     
     const posCounts = [];
@@ -983,3 +1031,9 @@ async function triggerScraperRun() {
     engineNode.classList.remove('processing');
     engineStatus.innerText = "Idle";
 }
+
+// Boot dashboard after all declarations are initialized
+setupAccordions();
+loadDashboardData();
+handleHashRoute();
+window.addEventListener('hashchange', handleHashRoute);
