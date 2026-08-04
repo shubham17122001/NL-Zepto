@@ -488,65 +488,81 @@
 
             <!-- TAB CONTENT: AI-NATIVE MVP COPILOT (PART 4) -->
             <section class="tab-content" id="tab-mvp">
-                <div class="layout-grid">
-                    <!-- Left Side: Zepto Mobile App Mockup -->
-                    <div class="card glass-card span-6 mock-device-card">
+                <div class="mvp-hero-banner">
+                    <div>
+                        <span class="mvp-kicker">Part 4 · Live production demo</span>
+                        <p>Add a grocery item on the left. The Copilot reads the persona’s friction and surfaces a zero-fee cross-category trial.</p>
+                    </div>
+                    <div class="mvp-step-pills">
+                        <span><strong>1</strong> Pick persona</span>
+                        <span><strong>2</strong> Add grocery</span>
+                        <span><strong>3</strong> Accept nudge</span>
+                    </div>
+                </div>
+
+                <div class="layout-grid mvp-layout">
+                    <!-- Left: device simulator -->
+                    <div class="card glass-card span-5 mock-device-card">
                         <div class="mock-phone">
+                            <div class="phone-notch"></div>
                             <div class="phone-screen">
                                 <div class="phone-header">
                                     <div class="phone-time">13:11</div>
-                                    <div class="phone-title">zepto ⚡ 10 Mins</div>
-                                    <div class="phone-battery">🔋 98%</div>
+                                    <div class="phone-title">zepto · 10 mins</div>
+                                    <div class="phone-battery">98%</div>
                                 </div>
-                                
+
+                                <div class="phone-location">Delivering to Indiranagar · Now</div>
+
                                 <div class="phone-search-bar">
-                                    <span>🔍 Search "fresh milk"</span>
+                                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                                    <span>Search “fresh milk”</span>
                                 </div>
 
                                 <div class="phone-content">
-                                    <h5>Suggested Essentials</h5>
+                                    <h5>Suggested essentials</h5>
                                     <div class="phone-product-grid">
                                         <div class="product-item">
-                                            <div class="prod-img">🥛</div>
+                                            <div class="prod-img prod-milk">Milk</div>
                                             <div class="prod-title">Amul Fresh Milk (1L)</div>
-                                            <div class="prod-price">Rs. 60</div>
-                                            <button class="btn-add-prod" onclick="addProductToCart('Amul Fresh Milk', 60, 'Grocery')">Add</button>
+                                            <div class="prod-price">₹60</div>
+                                            <button class="btn-add-prod" onclick="addProductToCart('Amul Fresh Milk', 60, 'Grocery')">+ Add</button>
                                         </div>
                                         <div class="product-item">
-                                            <div class="prod-img">🍞</div>
+                                            <div class="prod-img prod-bread">Bread</div>
                                             <div class="prod-title">Whole Wheat Bread</div>
-                                            <div class="prod-price">Rs. 45</div>
-                                            <button class="btn-add-prod" onclick="addProductToCart('Whole Wheat Bread', 45, 'Grocery')">Add</button>
+                                            <div class="prod-price">₹45</div>
+                                            <button class="btn-add-prod" onclick="addProductToCart('Whole Wheat Bread', 45, 'Grocery')">+ Add</button>
                                         </div>
                                         <div class="product-item">
-                                            <div class="prod-img">🥚</div>
+                                            <div class="prod-img prod-eggs">Eggs</div>
                                             <div class="prod-title">Fresh Eggs (6 pack)</div>
-                                            <div class="prod-price">Rs. 70</div>
-                                            <button class="btn-add-prod" onclick="addProductToCart('Fresh Eggs', 70, 'Grocery')">Add</button>
+                                            <div class="prod-price">₹70</div>
+                                            <button class="btn-add-prod" onclick="addProductToCart('Fresh Eggs', 70, 'Grocery')">+ Add</button>
                                         </div>
                                     </div>
 
-                                    <h5 style="margin-top: 15px;">Discover Beauty & Tech Shelf</h5>
+                                    <h5>Beauty &amp; tech shelf</h5>
                                     <div class="phone-product-grid">
                                         <div class="product-item">
-                                            <div class="prod-img">🧴</div>
-                                            <div class="prod-title">Plum Sunscreen (SPF50)</div>
-                                            <div class="prod-price">Rs. 249</div>
-                                            <button class="btn-add-prod" onclick="addProductToCart('Plum Sunscreen', 249, 'Beauty')">Add</button>
+                                            <div class="prod-img prod-beauty">SPF</div>
+                                            <div class="prod-title">Plum Sunscreen SPF50</div>
+                                            <div class="prod-price">₹249</div>
+                                            <button class="btn-add-prod" onclick="addProductToCart('Plum Sunscreen', 249, 'Beauty')">+ Add</button>
                                         </div>
                                         <div class="product-item">
-                                            <div class="prod-img">🔋</div>
+                                            <div class="prod-img prod-tech">Batt</div>
                                             <div class="prod-title">Duracell AA Batteries</div>
-                                            <div class="prod-price">Rs. 80</div>
-                                            <button class="btn-add-prod" onclick="addProductToCart('Duracell AA Batteries', 80, 'Tech')">Add</button>
+                                            <div class="prod-price">₹80</div>
+                                            <button class="btn-add-prod" onclick="addProductToCart('Duracell AA Batteries', 80, 'Tech')">+ Add</button>
                                         </div>
                                     </div>
                                 </div>
 
                                 <div class="phone-cart-summary">
                                     <div class="cart-details">
-                                        <p>Items: <strong id="cart-item-count">0</strong> | Total: <strong>Rs. <span id="cart-total-amount">0</span></strong></p>
-                                        <p class="shipping-msg" id="cart-shipping-msg">Shipping: Rs. 35 (Free above Rs. 99)</p>
+                                        <p class="cart-line"><span id="cart-item-count">0</span> items · <strong>₹<span id="cart-total-amount">0</span></strong></p>
+                                        <p class="shipping-msg" id="cart-shipping-msg">Shipping ₹35 · free above ₹99</p>
                                     </div>
                                     <button class="btn-checkout" id="phone-checkout-btn">Checkout</button>
                                 </div>
@@ -554,48 +570,66 @@
                         </div>
                     </div>
 
-                    <!-- Right Side: AI-Native Smart Copilot Agent Agent Panel -->
-                    <div class="card glass-card span-6">
-                        <h3>Zepto Smart Cart Copilot (MVP Agent)</h3>
-                        <p class="card-subtitle">AI-Native agent triggers during checkout to recommend new trial categories based on user profile friction elasticity</p>
-                        
+                    <!-- Right: agent panel -->
+                    <div class="card glass-card span-7 mvp-agent-panel">
+                        <div class="mvp-agent-header">
+                            <div>
+                                <h3>Smart Cart Copilot</h3>
+                                <p class="card-subtitle">Checkout-stage agent · friction-aware category trial</p>
+                            </div>
+                            <span class="agent-live-badge"><span class="pulse-dot green"></span> Agent live</span>
+                        </div>
+
                         <div class="copilot-profile-selector">
-                            <label for="copilot-persona">Choose Active User Profile:</label>
+                            <label for="copilot-persona">Active user profile</label>
                             <select id="copilot-persona" onchange="switchCopilotPersona()">
-                                <option value="aarav">Aarav Mehta (Utility Speedrunner)</option>
-                                <option value="priya">Priya Sharma (Brand-Quality Loyalist)</option>
-                                <option value="kabir">Kabir Sen (Friction Bachelor)</option>
-                                <option value="ananya">Ananya Iyer (Search-Only Shopper)</option>
-                                <option value="rohan">Rohan Das (Return-Anxious Techie)</option>
-                                <option value="meera">Meera Nair (Expiry-Sensitive Explorer)</option>
+                                <option value="aarav">Aarav Mehta — Utility Speedrunner</option>
+                                <option value="priya">Priya Sharma — Brand-Quality Loyalist</option>
+                                <option value="kabir">Kabir Sen — Friction Bachelor</option>
+                                <option value="ananya">Ananya Iyer — Search-Only Shopper</option>
+                                <option value="rohan">Rohan Das — Return-Anxious Techie</option>
+                                <option value="meera">Meera Nair — Expiry-Sensitive Explorer</option>
                             </select>
                         </div>
 
-                        <!-- Copilot Console Output -->
-                        <div class="copilot-terminal">
-                            <div class="terminal-header">
-                                <span>Agent Session Log</span>
-                                <span class="pulse-dot green" style="width: 6px; height: 6px;"></span>
-                            </div>
-                            <pre class="terminal-body" id="copilot-log-body">
-[AGENT INIT] Smart Cart Copilot listening...
-Add items to the cart on the left device simulator to trigger checkout agent analysis.
-                            </pre>
+                        <div class="friction-chip-row" id="friction-chips">
+                            <span class="friction-chip">Fee barrier</span>
+                            <span class="friction-chip">Trust / authenticity</span>
+                            <span class="friction-chip">Return anxiety</span>
+                            <span class="friction-chip">Expiry visibility</span>
                         </div>
 
-                        <!-- AI Generated Contextual Nudge -->
+                        <div class="copilot-terminal">
+                            <div class="terminal-header">
+                                <span>Agent session log</span>
+                                <span class="terminal-ready">Listening</span>
+                            </div>
+                            <pre class="terminal-body" id="copilot-log-body">[AGENT INIT] Smart Cart Copilot listening…
+Add a grocery item on the left to trigger checkout analysis.</pre>
+                        </div>
+
+                        <div class="copilot-idle" id="nudge-idle">
+                            <div class="idle-icon">✦</div>
+                            <h4>Waiting for cart signal</h4>
+                            <p>When groceries hit the cart, Copilot matches the persona’s friction and renders a zero-fee trial card here.</p>
+                        </div>
+
                         <div class="copilot-nudge-box" id="nudge-container" style="display: none;">
                             <div class="nudge-header-banner">
-                                <span class="ai-sparkle">✦ AI RECOMMENDATION</span>
+                                <span class="ai-sparkle">✦ AI recommendation</span>
                                 <span class="nudge-coupon" id="nudge-coupon-code">FREE_SHIPPING</span>
                             </div>
                             <div class="nudge-body-content">
                                 <h4 id="nudge-title-text">Add Plum SPF50 Sunscreen</h4>
-                                <p id="nudge-body-text">We noticed you have daily groceries. Add sunscreen now: 100% Brand Certified, cold-chain stored, and **waiving delivery fee** for this trial addition.</p>
-                                
+                                <p id="nudge-body-text">We noticed you have daily groceries. Add sunscreen now with brand certification and waived delivery fee.</p>
+                                <div class="nudge-trust-row">
+                                    <span>Zero-fee trial</span>
+                                    <span>Trust signals</span>
+                                    <span>10-min delivery</span>
+                                </div>
                                 <div class="nudge-cta-row">
-                                    <div class="nudge-price">Rs. <span id="nudge-discounted-price">249</span> <span class="old-price" id="nudge-old-price">Rs. 299</span></div>
-                                    <button class="btn btn-primary" id="btn-accept-nudge" onclick="acceptCopilotNudge()">Add & Unlock Zero-Fee</button>
+                                    <div class="nudge-price">₹<span id="nudge-discounted-price">249</span> <span class="old-price" id="nudge-old-price">₹299</span></div>
+                                    <button class="btn btn-primary" id="btn-accept-nudge" onclick="acceptCopilotNudge()">Add &amp; unlock zero-fee</button>
                                 </div>
                             </div>
                         </div>

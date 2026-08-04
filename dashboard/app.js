@@ -234,6 +234,7 @@ function switchTab(tabId) {
         title.innerText = "AI-Native Smart Cart Copilot MVP";
         subtitle.innerText = "Test-drive the checkout-stage recommendation agent in real-time";
         resetCopilotCart();
+        highlightFrictionChips();
     } else if (tabId === 'slides') {
         title.innerText = "Graduation Pitch Slide Deck";
         subtitle.innerText = "10 slides detailing PM research, problem framing and MVP validation";
@@ -473,6 +474,27 @@ const COPILOT_NUDGES = {
     }
 };
 
+const PERSONA_FRICTION = {
+    aarav: 0,
+    priya: 1,
+    kabir: 0,
+    ananya: 0,
+    rohan: 2,
+    meera: 3
+};
+
+function highlightFrictionChips() {
+    const chips = document.querySelectorAll('.friction-chip');
+    chips.forEach((chip, idx) => {
+        chip.classList.toggle('active', idx === PERSONA_FRICTION[activeCopilotPersona]);
+    });
+}
+
+function setNudgeIdleVisible(visible) {
+    const idle = document.getElementById('nudge-idle');
+    if (idle) idle.classList.toggle('hidden', !visible);
+}
+
 function resetCopilotCart() {
     cart = [];
     cartTotal = 0;
@@ -480,18 +502,20 @@ function resetCopilotCart() {
     isNudgeActive = false;
     document.getElementById('cart-item-count').innerText = '0';
     document.getElementById('cart-total-amount').innerText = '0';
-    document.getElementById('cart-shipping-msg').innerText = 'Shipping: Rs. 35 (Free above Rs. 99)';
+    document.getElementById('cart-shipping-msg').innerText = 'Shipping ₹35 · free above ₹99';
     document.getElementById('nudge-container').style.display = 'none';
+    setNudgeIdleVisible(true);
+    highlightFrictionChips();
     
     const logs = document.getElementById('copilot-log-body');
-    logs.innerText = `[AGENT INIT] Smart Cart Copilot listening...\nAdd items to the cart on the left device simulator to trigger checkout agent analysis.`;
+    logs.innerText = `[AGENT INIT] Smart Cart Copilot listening…\nAdd a grocery item on the left to trigger checkout analysis.`;
 }
 
 function switchCopilotPersona() {
     activeCopilotPersona = document.getElementById('copilot-persona').value;
     resetCopilotCart();
     const logs = document.getElementById('copilot-log-body');
-    logs.innerText = `[PERSONA MOD] Switched active user simulation to: ${activeCopilotPersona.toUpperCase()}\nSmart Cart Copilot listening...`;
+    logs.innerText = `[PERSONA MOD] Active simulation: ${activeCopilotPersona.toUpperCase()}\nSmart Cart Copilot listening…`;
 }
 
 async function addProductToCart(name, price, category) {
@@ -505,9 +529,9 @@ async function addProductToCart(name, price, category) {
     document.getElementById('cart-total-amount').innerText = cartTotal;
     
     if (cartTotal >= 99) {
-        document.getElementById('cart-shipping-msg').innerText = "Shipping: Free (Over Rs. 99)";
+        document.getElementById('cart-shipping-msg').innerText = "Shipping free · over ₹99";
     } else {
-        document.getElementById('cart-shipping-msg').innerText = "Shipping: Rs. 35 (Free above Rs. 99)";
+        document.getElementById('cart-shipping-msg').innerText = "Shipping ₹35 · free above ₹99";
     }
 
     // Trigger AI Copilot agent logging
@@ -543,6 +567,7 @@ async function runCopilotAgent() {
         document.getElementById('nudge-coupon-code').innerText = nudge.coupon;
         
         document.getElementById('nudge-container').style.display = 'block';
+        setNudgeIdleVisible(false);
         logs.innerHTML += `\n[NUDGE RENDER] Contextual check-out card rendered to user device.`;
         logs.scrollTop = logs.scrollHeight;
     }
@@ -560,11 +585,16 @@ function acceptCopilotNudge() {
     document.getElementById('cart-item-count').innerText = cart.length;
     document.getElementById('cart-total-amount').innerText = cartTotal;
     
-    // Override shipping message
-    document.getElementById('cart-shipping-msg').innerHTML = "Shipping: <strong>FREE (Zero-Fee Trial Coupon)</strong>";
+    document.getElementById('cart-shipping-msg').innerHTML = "Shipping: <strong>FREE (Zero-Fee Trial)</strong>";
 
-    // Hide nudge
+    // Hide nudge, restore idle hint lightly
     document.getElementById('nudge-container').style.display = 'none';
+    setNudgeIdleVisible(true);
+    const idle = document.getElementById('nudge-idle');
+    if (idle) {
+        idle.querySelector('h4').innerText = 'Trial unlocked';
+        idle.querySelector('p').innerText = 'Cross-category item added with zero delivery fee. Switch persona and reset by changing the profile dropdown.';
+    }
 
     // Terminal log completion
     const logs = document.getElementById('copilot-log-body');
