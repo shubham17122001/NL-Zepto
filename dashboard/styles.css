@@ -1523,6 +1523,13 @@ h3 {
     gap: 0.85rem;
 }
 
+.mvp-agent-header {
+    align-items: flex-start;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+}
+
 .mvp-agent-actions {
     align-items: center;
     display: flex;
