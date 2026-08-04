@@ -9,12 +9,12 @@
 ## Portal upload fields
 
 ### 1) Review Analysis Workflow (link)
-**https://shubham17122001.github.io/NL-Zepto/dashboard/index.html#pipeline**
+**https://dashboard-xi-nine-65.vercel.app/index.html#pipeline**
 
 Demo path: open link → read the 4-step Gather → Theme → Insight → Validate narrative → scroll to raw feedback table → optionally click **Trigger Live Scrape** on Overview.
 
 ### 2) Prototype / Agent in production (link)
-**https://shubham17122001.github.io/NL-Zepto/dashboard/index.html#mvp**
+**https://dashboard-xi-nine-65.vercel.app/index.html#mvp**
 
 60-second demo:
 1. Select a persona (e.g. Kabir or Priya).
@@ -28,7 +28,7 @@ Local file already generated:
 `D:\NL Zepto\NL Zepto.pdf`
 
 Printable source (if you need to re-export):  
-**https://shubham17122001.github.io/NL-Zepto/dashboard/deck.html**  
+**https://dashboard-xi-nine-65.vercel.app/deck.html**  
 → Chrome → Print → Save as PDF → landscape → **Background graphics ON** → name **`NL Zepto.pdf`**
 
 ---
@@ -37,12 +37,13 @@ Printable source (if you need to re-export):
 
 | Artefact | URL |
 |----------|-----|
-| Full dashboard | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html |
-| Discovery Insights Q&A | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html#insights |
-| User Research Hub (6 interviews) | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html#research |
-| Problem Definition | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html#problem |
-| In-app 10-slide player | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html#slides |
-| Validation metrics | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html#validation |
+| Full dashboard (Vercel) | https://dashboard-xi-nine-65.vercel.app/ |
+| Discovery Insights Q&A | https://dashboard-xi-nine-65.vercel.app/index.html#insights |
+| User Research Hub (6 interviews) | https://dashboard-xi-nine-65.vercel.app/index.html#research |
+| Problem Definition | https://dashboard-xi-nine-65.vercel.app/index.html#problem |
+| In-app 10-slide player | https://dashboard-xi-nine-65.vercel.app/index.html#slides |
+| Validation metrics | https://dashboard-xi-nine-65.vercel.app/index.html#validation |
+| GitHub Pages mirror | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html |
 | Source repo | https://github.com/shubham17122001/NL-Zepto |
 
 ---

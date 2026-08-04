@@ -11,10 +11,11 @@
 
 | Deliverable | URL |
 |-------------|-----|
-| **Review Analysis Workflow** | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html#pipeline |
-| **AI-Native MVP (Smart Cart Copilot)** | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html#mvp |
-| **Printable 10-slide deck** | https://shubham17122001.github.io/NL-Zepto/dashboard/deck.html |
-| **Full dashboard** | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html |
+| **Review Analysis Workflow** | https://dashboard-xi-nine-65.vercel.app/index.html#pipeline |
+| **AI-Native MVP (Smart Cart Copilot)** | https://dashboard-xi-nine-65.vercel.app/index.html#mvp |
+| **Printable 10-slide deck** | https://dashboard-xi-nine-65.vercel.app/deck.html |
+| **Full dashboard** | https://dashboard-xi-nine-65.vercel.app/ |
+| **GitHub Pages mirror** | https://shubham17122001.github.io/NL-Zepto/dashboard/index.html |
 | **Source repository** | https://github.com/shubham17122001/NL-Zepto |
 
 PDF for portal upload: [`NL Zepto.pdf`](./NL%20Zepto.pdf) (also regenerate anytime from the printable deck).  

@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "name": "nl-zepto",
+  "builds": [
+    { "src": "dashboard/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/", "dest": "/dashboard/index.html" },
+    { "src": "/(.*)", "dest": "/dashboard/$1" }
+  ]
+}
