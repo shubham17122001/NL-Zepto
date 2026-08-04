@@ -72,29 +72,49 @@
             display: flex;
             flex-direction: column;
             min-height: 630px;
-            padding: 2.5rem 3rem;
+            overflow: hidden;
+            padding: 2rem 2.5rem;
             page-break-after: always;
             position: relative;
         }
         .eyebrow {
             color: var(--accent);
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 700;
             letter-spacing: 0.06em;
-            margin-bottom: 0.75rem;
+            margin-bottom: 0.5rem;
             text-transform: uppercase;
         }
         .slide h2 {
-            font-size: 1.85rem;
+            font-size: 1.65rem;
             font-weight: 800;
             line-height: 1.25;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
             max-width: 95%;
         }
         .slide p, .slide li {
             color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.45;
+        }
+        .link-banner {
+            background: rgba(255, 87, 34, 0.14);
+            border: 1.5px solid rgba(255, 87, 34, 0.7);
+            border-radius: 10px;
+            margin: 0.75rem 0 1rem;
+            padding: 0.85rem 1rem;
+        }
+        .link-banner strong {
+            color: #fff;
+            display: block;
+            font-size: 0.95rem;
+            margin-bottom: 0.35rem;
+        }
+        .link-banner a {
+            color: #ffccbc;
             font-size: 1.05rem;
-            line-height: 1.55;
+            font-weight: 600;
+            word-break: break-all;
         }
         .slide strong { color: var(--text); font-weight: 600; }
         .grid-2 {
@@ -189,13 +209,27 @@
             .slide {
                 border: none;
                 border-radius: 0;
+                box-sizing: border-box;
                 height: 100vh;
+                max-height: 100vh;
                 min-height: 100vh;
+                overflow: hidden;
+                padding: 1.4rem 1.8rem;
                 page-break-after: always;
                 page-break-inside: avoid;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
+            .slide h2 { font-size: 1.45rem; margin-bottom: 0.65rem; }
+            .slide p, .slide li { font-size: 0.95rem; }
+            .flow { gap: 0.5rem; margin-top: 0.35rem; }
+            .flow-step { padding: 0.7rem; }
+            .flow-step p { font-size: 0.85rem; }
+            .panel { padding: 0.9rem; }
+            .link-banner { margin: 0.5rem 0 0.7rem; padding: 0.65rem 0.85rem; }
+            .link-banner a { font-size: 0.95rem; }
+            ul { margin-top: 0.5rem !important; }
+            ul li { margin-bottom: 0.45rem; }
             @page { size: landscape; margin: 0; }
         }
         @media (max-width: 900px) {
@@ -391,6 +425,12 @@
         <section class="slide">
             <div class="eyebrow">Part 4 — AI-Native MVP + Workflow 1-Slider</div>
             <h2>Deployed MVP: Zepto AI-Native Smart Cart Copilot</h2>
+
+            <div class="link-banner">
+                <strong>Live prototype (Vercel) — open this URL</strong>
+                <a href="https://dashboard-xi-nine-65.vercel.app/#mvp">https://dashboard-xi-nine-65.vercel.app/#mvp</a>
+            </div>
+
             <div class="flow">
                 <div class="flow-step">
                     <div class="n">1</div>
@@ -413,18 +453,11 @@
                     <p>Copilot: zero-fee trial + trust tags</p>
                 </div>
             </div>
-            <ul style="margin-top:1.5rem;">
-                <li><strong>Trigger:</strong> Grocery items in cart → profile friction (fee / trust / return / expiry).</li>
-                <li><strong>Output:</strong> Personalized checkout card with authenticity / cold-chain / expiry / return badges.</li>
+
+            <ul style="margin-top:0.85rem;">
+                <li><strong>Workflow demo:</strong> <a href="https://dashboard-xi-nine-65.vercel.app/#pipeline">https://dashboard-xi-nine-65.vercel.app/#pipeline</a></li>
+                <li><strong>How it works:</strong> Grocery in cart → friction match → zero-fee category trial + trust badges.</li>
             </ul>
-            <div class="panel" style="margin-top:1.25rem;">
-                <p style="color:#fff;font-weight:700;margin-bottom:0.5rem;">Live production links (Vercel)</p>
-                <p style="font-size:0.95rem;line-height:1.7;">
-                    Workflow: <a href="https://dashboard-xi-nine-65.vercel.app/#pipeline">https://dashboard-xi-nine-65.vercel.app/#pipeline</a><br>
-                    MVP Copilot: <a href="https://dashboard-xi-nine-65.vercel.app/#mvp">https://dashboard-xi-nine-65.vercel.app/#mvp</a><br>
-                    Full dashboard: <a href="https://dashboard-xi-nine-65.vercel.app/">https://dashboard-xi-nine-65.vercel.app/</a>
-                </p>
-            </div>
         </section>
 
         <!-- Slide 10 -->
@@ -435,24 +468,20 @@
                 <div>
                     <ul>
                         <li><strong>Split:</strong> 50% control (homepage banners) vs 50% treatment (checkout Copilot nudge).</li>
-                        <li><strong>North Star:</strong> Category Exploration Rate (% MACs buying 1+ new category). Target 26% in 90 days.</li>
+                        <li><strong>North Star:</strong> Category Exploration Rate. Target 26% in 90 days (from 12%).</li>
                         <li><strong>Guardrails:</strong> Checkout latency and cart abandonment must not worsen.</li>
-                        <li><strong>L1 metrics:</strong> AOV, gross profit / order, first-trial attach rate.</li>
                     </ul>
                 </div>
                 <div class="panel">
                     <div class="metric orange">26%</div>
-                    <p>Target category exploration conversion within 90 days of rollout.</p>
-                    <p style="margin-top:1rem;">Baseline today: <strong style="color:#fff;">12%</strong></p>
+                    <p>Target category exploration conversion within 90 days.</p>
                 </div>
             </div>
-            <div class="panel" style="margin-top:1.25rem;">
-                <p style="color:#fff;font-weight:700;margin-bottom:0.45rem;">Supporting artefacts</p>
-                <p style="font-size:0.95rem;line-height:1.7;">
-                    Research Hub: <a href="https://dashboard-xi-nine-65.vercel.app/#research">https://dashboard-xi-nine-65.vercel.app/#research</a><br>
-                    Problem Definition: <a href="https://dashboard-xi-nine-65.vercel.app/#problem">https://dashboard-xi-nine-65.vercel.app/#problem</a><br>
-                    Printable deck: <a href="https://dashboard-xi-nine-65.vercel.app/deck">https://dashboard-xi-nine-65.vercel.app/deck</a>
-                </p>
+            <div class="link-banner" style="margin-top:0.85rem;">
+                <strong>Supporting live links</strong>
+                <a href="https://dashboard-xi-nine-65.vercel.app/#research">Research: https://dashboard-xi-nine-65.vercel.app/#research</a><br>
+                <a href="https://dashboard-xi-nine-65.vercel.app/#problem">Problem: https://dashboard-xi-nine-65.vercel.app/#problem</a><br>
+                <a href="https://dashboard-xi-nine-65.vercel.app/">Dashboard: https://dashboard-xi-nine-65.vercel.app/</a>
             </div>
         </section>
     </div>
